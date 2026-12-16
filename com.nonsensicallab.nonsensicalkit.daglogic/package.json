@@ -11,7 +11,7 @@
     "type": "git",
     "url": "https://github.com/NonsensicalHub/NonsensicalKit.git",
     "directory": "com.nonsensicallab.nonsensicalkit.daglogic",
-    "gitcode": "https://gitcode.com/NonsensicalLab/NonsensicalKit"
+    "gitcode": "https://gitcode.com/NonsensicalLab/NonsensicalKit.git"
   },
   "description": "DAG 流程节点系统：DagLogicManager、节点组件（切换、返回上级、自动选择）与 GraphView 编辑器窗口。",
   "dependencies": {

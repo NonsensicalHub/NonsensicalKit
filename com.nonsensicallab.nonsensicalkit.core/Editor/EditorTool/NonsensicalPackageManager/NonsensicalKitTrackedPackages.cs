@@ -78,7 +78,7 @@ namespace NonsensicalKit.Core.Editor
     public static class NonsensicalKitTrackedPackages
     {
         public const string GitHubRoot = "https://github.com/NonsensicalHub/NonsensicalKit.git";
-        public const string GitCodeRoot = "https://gitcode.com/NonsensicalLab/NonsensicalKit";
+        public const string GitCodeRoot = "https://gitcode.com/NonsensicalLab/NonsensicalKit.git";
 
         public static readonly NonsensicalKitTrackedPackage[] All =
         {

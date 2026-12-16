@@ -11,7 +11,7 @@
     "type": "git",
     "url": "https://github.com/NonsensicalHub/NonsensicalKit.git",
     "directory": "com.nonsensicallab.nonsensicalkit.setting",
-    "gitcode": "https://gitcode.com/NonsensicalLab/NonsensicalKit"
+    "gitcode": "https://gitcode.com/NonsensicalLab/NonsensicalKit.git"
   },
   "description": "运行时设置面板（UI Toolkit）：分组/条目定义、持久化、风险分级与应用模式，附编辑器 JSON 窗口。",
   "dependencies": {

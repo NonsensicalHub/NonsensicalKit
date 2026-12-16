@@ -11,7 +11,7 @@
     "type": "git",
     "url": "https://github.com/NonsensicalHub/NonsensicalKit.git",
     "directory": "com.nonsensicallab.nonsensicalkit.core",
-    "gitcode": "https://gitcode.com/NonsensicalLab/NonsensicalKit"
+    "gitcode": "https://gitcode.com/NonsensicalLab/NonsensicalKit.git"
   },
   "description": "NonsensicalKit.Core为NonsensicalKit的核心包，此工具集的任意其他包都依赖于此包。\r\n此包包含项目简易框架、各种工具类，以及 NaughtyAttributes Inspector 特性。\n兼容2021.3到6000.0\n依赖 UniTask。摄像机/角色控制器已迁至 gameplay。",
   "dependencies": {

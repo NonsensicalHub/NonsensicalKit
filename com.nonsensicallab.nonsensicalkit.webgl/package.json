@@ -11,7 +11,7 @@
         "type": "git",
         "url": "https://github.com/NonsensicalHub/NonsensicalKit.git",
         "directory": "com.nonsensicallab.nonsensicalkit.webgl",
-        "gitcode": "https://gitcode.com/NonsensicalLab/NonsensicalKit"
+        "gitcode": "https://gitcode.com/NonsensicalLab/NonsensicalKit.git"
     },
     "description": "WebGL相关，依赖Core",
     "dependencies": {

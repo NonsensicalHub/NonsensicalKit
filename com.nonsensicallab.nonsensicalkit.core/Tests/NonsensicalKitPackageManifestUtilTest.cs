@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -241,8 +241,8 @@ namespace NonsensicalKit.Core.Editor.Tests
                 Assert.IsTrue(NonsensicalKitPackageBackup.Exists(root));
 
                 string manifest = File.ReadAllText(Path.Combine(root, "Packages", "manifest.json"));
-                Assert.IsTrue(manifest.Contains("https://gitcode.com/NonsensicalLab/NonsensicalKit?path=com.nonsensicallab.nonsensicalkit.core\""));
-                Assert.IsTrue(manifest.Contains("https://gitcode.com/NonsensicalLab/NonsensicalKit?path=com.nonsensicallab.nonsensicalkit.warehouse#v1.2.0\""));
+                Assert.IsTrue(manifest.Contains("https://gitcode.com/NonsensicalLab/NonsensicalKit.git?path=com.nonsensicallab.nonsensicalkit.core\""));
+                Assert.IsTrue(manifest.Contains("https://gitcode.com/NonsensicalLab/NonsensicalKit.git?path=com.nonsensicallab.nonsensicalkit.warehouse#v1.2.0\""));
                 Assert.IsTrue(manifest.Contains("https://gitcode.com/NonsensicalLab/NonsensicalKit.UGUI.git"));
 
                 string lockJson = File.ReadAllText(Path.Combine(root, "Packages", "packages-lock.json"));

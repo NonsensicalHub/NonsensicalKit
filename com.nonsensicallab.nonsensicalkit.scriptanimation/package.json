@@ -11,7 +11,7 @@
     "type": "git",
     "url": "https://github.com/NonsensicalHub/NonsensicalKit.git",
     "directory": "com.nonsensicallab.nonsensicalkit.scriptanimation",
-    "gitcode": "https://gitcode.com/NonsensicalLab/NonsensicalKit"
+    "gitcode": "https://gitcode.com/NonsensicalLab/NonsensicalKit.git"
   },
   "description": "Timeline 脚本动画与电影运镜：路径、叉车、堆垛机、机械臂、开箱、缠膜，以及 CineShot。堆垛机货位解析走 Core 的 ICellPositionProvider。缠膜着色器与运镜景深需要 URP。",
   "dependencies": {

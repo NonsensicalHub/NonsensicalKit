@@ -11,7 +11,7 @@
     "type": "git",
     "url": "https://github.com/NonsensicalHub/NonsensicalKit.git",
     "directory": "com.nonsensicallab.nonsensicalkit.warehouse",
-    "gitcode": "https://gitcode.com/NonsensicalLab/NonsensicalKit"
+    "gitcode": "https://gitcode.com/NonsensicalLab/NonsensicalKit.git"
   },
   "description": "仓库货位与货物实例（WarehouseManager、GPU 拾取、库存多重高亮）及参数化货架。依赖 DigitalTwin 的运动部件。",
   "dependencies": {

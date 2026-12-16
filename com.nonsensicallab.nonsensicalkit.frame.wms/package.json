@@ -11,7 +11,7 @@
     "type": "git",
     "url": "https://github.com/NonsensicalHub/NonsensicalKit.git",
     "directory": "com.nonsensicallab.nonsensicalkit.frame.wms",
-    "gitcode": "https://gitcode.com/NonsensicalLab/NonsensicalKit"
+    "gitcode": "https://gitcode.com/NonsensicalLab/NonsensicalKit.git"
   },
   "description": "仓储/冷链业务件（基于 Frame）：货位交互、库存与设备信息 UI、实时告警、网络请求、ColorPicker、ZCalendar 搜索。",
   "dependencies": {

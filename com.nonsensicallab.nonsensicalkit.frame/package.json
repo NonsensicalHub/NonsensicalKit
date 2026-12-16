@@ -11,7 +11,7 @@
     "type": "git",
     "url": "https://github.com/NonsensicalHub/NonsensicalKit.git",
     "directory": "com.nonsensicallab.nonsensicalkit.frame",
-    "gitcode": "https://gitcode.com/NonsensicalLab/NonsensicalKit"
+    "gitcode": "https://gitcode.com/NonsensicalLab/NonsensicalKit.git"
   },
   "description": "Frame 通用应用框架：窗口/UI、数据绑定、MQTT/HTTP 网络、视频、聚焦相机、录制回放。仓储业务在 frame.wms。海康对接不在本包，也不在示例里。",
   "dependencies": {

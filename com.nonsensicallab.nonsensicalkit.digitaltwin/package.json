@@ -11,7 +11,7 @@
     "type": "git",
     "url": "https://github.com/NonsensicalHub/NonsensicalKit.git",
     "directory": "com.nonsensicallab.nonsensicalkit.digitaltwin",
-    "gitcode": "https://gitcode.com/NonsensicalLab/NonsensicalKit"
+    "gitcode": "https://gitcode.com/NonsensicalLab/NonsensicalKit.git"
   },
   "description": "数字孪生运行时：运动数据中枢与部件驱动、机械传动、多重渲染映射、远程输入与场景辅助组件。仓库货位在 warehouse 包。",
   "dependencies": {

@@ -36,7 +36,7 @@ https://github.com/NonsensicalHub/NonsensicalKit.git?path=com.nonsensicallab.non
 GitCode：
 
 ```
-https://gitcode.com/NonsensicalLab/NonsensicalKit?path=com.nonsensicallab.nonsensicalkit.<name>
+https://gitcode.com/NonsensicalLab/NonsensicalKit.git?path=com.nonsensicallab.nonsensicalkit.<name>
 ```
 
 Core 示例：

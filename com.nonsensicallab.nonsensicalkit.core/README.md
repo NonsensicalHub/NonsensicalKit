@@ -13,17 +13,17 @@
 别的工程在 Package Manager 里选 **Add package from git URL**。仓库根是这两条：
 
 - `https://github.com/NonsensicalHub/NonsensicalKit.git`
-- `https://gitcode.com/NonsensicalLab/NonsensicalKit`
+- `https://gitcode.com/NonsensicalLab/NonsensicalKit.git`
 
 子包在根后面加 `?path=com.nonsensicallab.nonsensicalkit.<name>`，可选再加 `#main`。包管理器窗口列出全部 14 个 kit 包，下表是常用的几个，其余同样的写法（`?path=com.nonsensicallab.nonsensicalkit.<name>`）：
 
 | 包 | GitHub | GitCode |
 | --- | --- | --- |
-| Core | `https://github.com/NonsensicalHub/NonsensicalKit.git?path=com.nonsensicallab.nonsensicalkit.core` | `https://gitcode.com/NonsensicalLab/NonsensicalKit?path=com.nonsensicallab.nonsensicalkit.core` |
-| UGUI | `https://github.com/NonsensicalHub/NonsensicalKit.git?path=com.nonsensicallab.nonsensicalkit.ugui` | `https://gitcode.com/NonsensicalLab/NonsensicalKit?path=com.nonsensicallab.nonsensicalkit.ugui` |
-| WebGL | `https://github.com/NonsensicalHub/NonsensicalKit.git?path=com.nonsensicallab.nonsensicalkit.webgl` | `https://gitcode.com/NonsensicalLab/NonsensicalKit?path=com.nonsensicallab.nonsensicalkit.webgl` |
-| DigitalTwin | `https://github.com/NonsensicalHub/NonsensicalKit.git?path=com.nonsensicallab.nonsensicalkit.digitaltwin` | `https://gitcode.com/NonsensicalLab/NonsensicalKit?path=com.nonsensicallab.nonsensicalkit.digitaltwin` |
-| Warehouse | `https://github.com/NonsensicalHub/NonsensicalKit.git?path=com.nonsensicallab.nonsensicalkit.warehouse` | `https://gitcode.com/NonsensicalLab/NonsensicalKit?path=com.nonsensicallab.nonsensicalkit.warehouse` |
+| Core | `https://github.com/NonsensicalHub/NonsensicalKit.git?path=com.nonsensicallab.nonsensicalkit.core` | `https://gitcode.com/NonsensicalLab/NonsensicalKit.git?path=com.nonsensicallab.nonsensicalkit.core` |
+| UGUI | `https://github.com/NonsensicalHub/NonsensicalKit.git?path=com.nonsensicallab.nonsensicalkit.ugui` | `https://gitcode.com/NonsensicalLab/NonsensicalKit.git?path=com.nonsensicallab.nonsensicalkit.ugui` |
+| WebGL | `https://github.com/NonsensicalHub/NonsensicalKit.git?path=com.nonsensicallab.nonsensicalkit.webgl` | `https://gitcode.com/NonsensicalLab/NonsensicalKit.git?path=com.nonsensicallab.nonsensicalkit.webgl` |
+| DigitalTwin | `https://github.com/NonsensicalHub/NonsensicalKit.git?path=com.nonsensicallab.nonsensicalkit.digitaltwin` | `https://gitcode.com/NonsensicalLab/NonsensicalKit.git?path=com.nonsensicallab.nonsensicalkit.digitaltwin` |
+| Warehouse | `https://github.com/NonsensicalHub/NonsensicalKit.git?path=com.nonsensicallab.nonsensicalkit.warehouse` | `https://gitcode.com/NonsensicalLab/NonsensicalKit.git?path=com.nonsensicallab.nonsensicalkit.warehouse` |
 
 ## 依赖
 
