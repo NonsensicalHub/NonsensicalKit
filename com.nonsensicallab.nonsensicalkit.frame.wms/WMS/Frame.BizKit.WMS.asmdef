@@ -1,0 +1,29 @@
+{
+    "name": "Frame.BizKit.WMS",
+    "rootNamespace": "Frame.BizKit.WMS",
+    "references": [
+        "Frame.Core",
+        "UniTask",
+        "NonsensicalKit.Core.Runtime",
+        "NonsensicalKit.Gameplay",
+        "NonsensicalKit.NaughtyAttributes",
+        "NonsensicalKit.DigitalTwin.Motion",
+        "NonsensicalKit.DigitalTwin.Warehouse",
+        "NonsensicalKit.UGUI.Items",
+        "NonsensicalKit.UGUI.Table",
+        "Unity.TextMeshPro",
+        "Frame.BizKit.WMS.ColorPicker",
+        "NonsensicalKit.Core.DagLogicNode"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [
+        "Newtonsoft.Json.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

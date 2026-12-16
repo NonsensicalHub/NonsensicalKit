@@ -1,0 +1,32 @@
+{
+    "name": "NonsensicalKit.DigitalTwin.Tests",
+    "rootNamespace": "",
+    "references": [
+        "NonsensicalKit.DigitalTwin.Warehouse",
+        "NonsensicalKit.Core.Runtime",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner",
+        "NonsensicalKit.DigitalTwin.Warehouse.Data"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.test-framework",
+            "expression": "1.0.0",
+            "define": "UNITY_INCLUDE_TESTS"
+        }
+    ],
+    "noEngineReferences": false
+}

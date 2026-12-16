@@ -1,0 +1,16 @@
+{
+    "name": "NonsensicalKit.UGUI.Effect",
+    "rootNamespace": "NonsensicalKit.UGUI.Effect",
+    "references": [
+        "NonsensicalKit.Core.Runtime"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

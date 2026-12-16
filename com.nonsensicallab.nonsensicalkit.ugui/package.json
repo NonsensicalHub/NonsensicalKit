@@ -1,0 +1,83 @@
+{
+  "name": "com.nonsensicallab.nonsensicalkit.ugui",
+  "displayName": "NonsensicalKit.UGUI",
+  "author": {
+    "name": "NonsensicalLab"
+  },
+  "version": "1.0.0",
+  "unity": "2021.3",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NonsensicalHub/NonsensicalKit.git",
+    "directory": "com.nonsensicallab.nonsensicalkit.ugui",
+    "gitcode": "https://gitcode.com/NonsensicalLab/NonsensicalKit"
+  },
+  "dependencies": {
+    "com.nonsensicallab.nonsensicalkit.core": "1.0.0",
+    "com.nonsensicallab.nonsensicalkit.setting": "1.0.0",
+    "com.unity.textmeshpro": "3.0.9"
+  },
+  "samples": [
+    {
+      "displayName": "MultilevelMenu",
+      "description": "多级菜单",
+      "path": "Samples~/MultilevelMenu"
+    },
+    {
+      "displayName": "RightClickMenu",
+      "description": "右键菜单",
+      "path": "Samples~/RightClickMenu"
+    },
+    {
+      "displayName": "ScrollView",
+      "description": "无限滚动视图",
+      "path": "Samples~/ScrollView"
+    },
+    {
+      "displayName": "ScrollTable",
+      "description": "滚动表格示例",
+      "path": "Samples~/ScrollTable"
+    },
+    {
+      "displayName": "SquarePuppy",
+      "description": "跟随UI",
+      "path": "Samples~/SquarePuppy"
+    },
+    {
+      "displayName": "StepGroup",
+      "description": "步进式列表",
+      "path": "Samples~/StepGroup"
+    },
+    {
+      "displayName": "TreeNodeTable",
+      "description": "树结构列表",
+      "path": "Samples~/TreeNodeTable"
+    },
+    {
+      "displayName": "MediaManager",
+      "description": "视频管理器",
+      "path": "Samples~/MediaManager"
+    },
+    {
+      "displayName": "VisualLogicFlowGraph",
+      "description": "可视化逻辑流图形",
+      "path": "Samples~/VisualLogicFlowGraph"
+    },
+    {
+      "displayName": "MissionProcessWindow",
+      "description": "任务进度窗口",
+      "path": "Samples~/MissionProcessWindow"
+    },
+    {
+      "displayName": "MiniMap",
+      "description": "小地图示例",
+      "path": "Samples~/MiniMap"
+    },
+    {
+      "displayName": "WindowSizeResetTool",
+      "description": "UI窗口大小调整工具",
+      "path": "Samples~/WindowSizeResetTool"
+    }
+  ],
+  "description": "NonsensicalKit关于UGUI的相关套件，包含各种常用UI所需的组件，做到不编写代码实现各种非业务功能.\n依赖Core"
+}

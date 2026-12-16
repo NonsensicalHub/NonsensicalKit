@@ -1,0 +1,17 @@
+{
+    "name": "NonsensicalKit.DigitalTwin.Cargo",
+    "rootNamespace": "NonsensicalKit.DigitalTwin.Cargo",
+    "references": [
+        "NonsensicalKit.Core.Runtime",
+        "NonsensicalKit.Core.Tools"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

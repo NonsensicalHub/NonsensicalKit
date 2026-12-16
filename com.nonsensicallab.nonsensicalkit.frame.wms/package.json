@@ -1,0 +1,40 @@
+{
+  "name": "com.nonsensicallab.nonsensicalkit.frame.wms",
+  "displayName": "NonsensicalKit.Frame.WMS",
+  "author": {
+    "name": "NonsensicalLab"
+  },
+  "version": "1.0.0",
+  "unity": "2021.3",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NonsensicalHub/NonsensicalKit.git",
+    "directory": "com.nonsensicallab.nonsensicalkit.frame.wms",
+    "gitcode": "https://gitcode.com/NonsensicalLab/NonsensicalKit"
+  },
+  "description": "仓储/冷链业务件（基于 Frame）：货位交互、库存与设备信息 UI、实时告警、网络请求、ColorPicker、ZCalendar 搜索。",
+  "dependencies": {
+    "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask",
+    "com.nonsensicallab.nonsensicalkit.core": "1.0.0",
+    "com.nonsensicallab.nonsensicalkit.daglogic": "1.0.0",
+    "com.nonsensicallab.nonsensicalkit.digitaltwin": "1.0.0",
+    "com.nonsensicallab.nonsensicalkit.frame": "1.0.0",
+    "com.nonsensicallab.nonsensicalkit.gameplay": "1.0.0",
+    "com.nonsensicallab.nonsensicalkit.ugui": "1.0.0",
+    "com.nonsensicallab.nonsensicalkit.warehouse": "1.0.0",
+    "com.unity.textmeshpro": "3.0.9"
+  },
+  "samples": [
+    {
+      "displayName": "WmsDemo",
+      "description": "仓储演示：货位随机、库存高亮、详情标签、搜索工具示例。",
+      "path": "Samples~/WmsDemo"
+    },
+    {
+      "displayName": "ColorPickerDemo",
+      "description": "ColorPicker 演示场景。",
+      "path": "Samples~/ColorPickerDemo"
+    }
+  ]
+}

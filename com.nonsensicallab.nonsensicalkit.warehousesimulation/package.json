@@ -1,0 +1,31 @@
+{
+  "name": "com.nonsensicallab.nonsensicalkit.warehousesimulation",
+  "displayName": "NonsensicalKit.WarehouseSimulation",
+  "author": {
+    "name": "NonsensicalLab"
+  },
+  "version": "1.0.0",
+  "unity": "2021.3",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NonsensicalHub/NonsensicalKit.git",
+    "directory": "com.nonsensicallab.nonsensicalkit.warehousesimulation",
+    "gitcode": "https://gitcode.com/NonsensicalLab/NonsensicalKit"
+  },
+  "description": "Inbound/outbound warehouse simulation kernel and UI runtime.",
+  "dependencies": {
+    "com.nonsensicallab.nonsensicalkit.core": "1.0.0",
+    "com.nonsensicallab.nonsensicalkit.digitaltwin": "1.0.0",
+    "com.nonsensicallab.nonsensicalkit.ugui": "1.0.0",
+    "com.nonsensicallab.nonsensicalkit.warehouse": "1.0.0",
+    "com.unity.textmeshpro": "3.0.9"
+  },
+  "samples": [
+    {
+      "displayName": "WarehouseSimulation",
+      "description": "Warehouse inbound/outbound simulation sample.",
+      "path": "Samples~/WarehouseSimulation"
+    }
+  ]
+}

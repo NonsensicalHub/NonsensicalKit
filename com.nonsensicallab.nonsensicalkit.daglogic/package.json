@@ -1,0 +1,20 @@
+{
+  "name": "com.nonsensicallab.nonsensicalkit.daglogic",
+  "displayName": "NonsensicalKit.DagLogic",
+  "author": {
+    "name": "NonsensicalLab"
+  },
+  "version": "1.0.0",
+  "unity": "2021.3",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NonsensicalHub/NonsensicalKit.git",
+    "directory": "com.nonsensicallab.nonsensicalkit.daglogic",
+    "gitcode": "https://gitcode.com/NonsensicalLab/NonsensicalKit"
+  },
+  "description": "DAG 流程节点系统：DagLogicManager、节点组件（切换、返回上级、自动选择）与 GraphView 编辑器窗口。",
+  "dependencies": {
+    "com.nonsensicallab.nonsensicalkit.core": "1.0.0"
+  }
+}

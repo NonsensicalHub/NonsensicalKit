@@ -1,0 +1,57 @@
+{
+    "name": "Frame.Core",
+    "rootNamespace": "Frame.Core",
+    "references": [
+        "UniTask",
+        "NonsensicalKit.Core.Runtime",
+        "NonsensicalKit.Gameplay",
+        "NonsensicalKit.NaughtyAttributes",
+        "NonsensicalKit.DigitalTwin.Motion",
+        "NonsensicalKit.UGUI.Items",
+        "NonsensicalKit.UGUI.Table",
+        "Cinemachine",
+        "Unity.Cinemachine",
+        "Unity.TextMeshPro",
+        "NonsensicalKit.UGUI.SimpleSignalControl",
+        "NonsensicalKit.DigitalTwin.Render",
+        "Unity.InputSystem",
+        "NonsensicalKit.Core.DagLogicNode"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [
+        "Newtonsoft.Json.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [
+        {
+            "name": "com.unity.inputsystem",
+            "expression": "1.0.0",
+            "define": "FRAME_HAS_INPUT_SYSTEM"
+        },
+        {
+            "name": "com.unity.cinemachine",
+            "expression": "[2.0.0,3.0.0)",
+            "define": "CINEMACHINE_2"
+        },
+        {
+            "name": "com.unity.cinemachine",
+            "expression": "3.0.0",
+            "define": "CINEMACHINE_3"
+        },
+        {
+            "name": "com.unity.cinemachine",
+            "expression": "2.8.0",
+            "define": "CM_2_8_OR_NEWER"
+        },
+        {
+            "name": "com.unity.cinemachine",
+            "expression": "3.0.0",
+            "define": "CM_V3_OR_NEWER"
+        }
+    ],
+    "noEngineReferences": false
+}

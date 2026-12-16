@@ -1,0 +1,26 @@
+{
+  "name": "Frame.Core.Editor",
+  "rootNamespace": "Frame.Core.Editor",
+  "references": [
+    "Frame.Core",
+    "NonsensicalKit.Gameplay",
+    "NonsensicalKit.Core.Runtime",
+    "NonsensicalKit.Core.Editor",
+    "NonsensicalKit.NaughtyAttributes",
+    "NonsensicalKit.NaughtyAttributes.Editor",
+    "Unity.TextMeshPro"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [
+    "Newtonsoft.Json.dll"
+  ],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

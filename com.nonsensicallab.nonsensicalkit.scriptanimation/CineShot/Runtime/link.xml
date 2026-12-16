@@ -1,0 +1,5 @@
+<linker>
+  <!-- WebGL/IL2CPP：工厂只靠 RuntimeInitialize 挂上，Low 裁剪也会丢掉未直接引用的类型 -->
+  <assembly fullname="NonsensicalKit.CineShot.Output" preserve="all"/>
+  <assembly fullname="NonsensicalKit.CineShot.Output.URP" preserve="all"/>
+</linker>

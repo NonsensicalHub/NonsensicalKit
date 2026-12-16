@@ -1,0 +1,34 @@
+{
+  "name": "com.nonsensicallab.nonsensicalkit.warehouse",
+  "displayName": "NonsensicalKit.Warehouse",
+  "author": {
+    "name": "NonsensicalLab"
+  },
+  "version": "1.0.0",
+  "unity": "2021.3",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NonsensicalHub/NonsensicalKit.git",
+    "directory": "com.nonsensicallab.nonsensicalkit.warehouse",
+    "gitcode": "https://gitcode.com/NonsensicalLab/NonsensicalKit"
+  },
+  "description": "仓库货位与货物实例（WarehouseManager、GPU 拾取、库存多重高亮）及参数化货架。依赖 DigitalTwin 的运动部件。",
+  "dependencies": {
+    "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask",
+    "com.nonsensicallab.nonsensicalkit.core": "1.0.0",
+    "com.nonsensicallab.nonsensicalkit.digitaltwin": "1.0.0"
+  },
+  "samples": [
+    {
+      "displayName": "Warehouse",
+      "description": "仓库货位管理示例",
+      "path": "Samples~/Warehouse"
+    },
+    {
+      "displayName": "ParametricModelingShelves",
+      "description": "参数化货架",
+      "path": "Samples~/ParametricModelingShelves"
+    }
+  ]
+}

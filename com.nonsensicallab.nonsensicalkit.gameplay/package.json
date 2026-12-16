@@ -1,0 +1,36 @@
+{
+  "name": "com.nonsensicallab.nonsensicalkit.gameplay",
+  "displayName": "NonsensicalKit.Gameplay",
+  "author": {
+    "name": "NonsensicalLab"
+  },
+  "version": "1.0.0",
+  "unity": "2021.3",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NonsensicalHub/NonsensicalKit.git",
+    "directory": "com.nonsensicallab.nonsensicalkit.gameplay",
+    "gitcode": "https://gitcode.com/NonsensicalLab/NonsensicalKit"
+  },
+  "description": "摄像机、角色控制器、Cinemachine 辅助与路网导航（NetNavigation）。从 Core 拆出，Core 因此不再编译 URP、Cinemachine、Timeline。",
+  "dependencies": {
+    "com.nonsensicallab.nonsensicalkit.core": "1.0.0",
+    "com.unity.cinemachine": "2.10.3",
+    "com.unity.inputsystem": "1.7.0",
+    "com.unity.render-pipelines.universal": "12.1.15",
+    "com.unity.timeline": "1.6.5"
+  },
+  "samples": [
+    {
+      "displayName": "PlayerController",
+      "description": "角色控制器示例",
+      "path": "Samples~/PlayerController"
+    },
+    {
+      "displayName": "NonsensicalCameraTemplate",
+      "description": "Nonsensical摄像机示例",
+      "path": "Samples~/NonsensicalCameraTemplate"
+    }
+  ]
+}

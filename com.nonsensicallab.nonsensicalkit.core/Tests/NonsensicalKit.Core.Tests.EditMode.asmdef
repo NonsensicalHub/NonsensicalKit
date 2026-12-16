@@ -1,0 +1,33 @@
+{
+    "name": "NonsensicalKit.Core.Tests.EditMode",
+    "rootNamespace": "",
+    "references": [
+        "NonsensicalKit.Core.Runtime",
+        "NonsensicalKit.Core.Editor",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner",
+        "NonsensicalKit.Core.Tools"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS",
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.test-framework",
+            "expression": "1.0.0",
+            "define": "UNITY_INCLUDE_TESTS"
+        }
+    ],
+    "noEngineReferences": false
+}

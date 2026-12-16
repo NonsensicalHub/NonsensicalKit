@@ -1,0 +1,16 @@
+{
+    "name": "NonsensicalKit.Simulation.NetNavigation",
+    "rootNamespace": "NonsensicalKit.Simulation.NetNavigation",
+    "references": [
+        "NonsensicalKit.Core.Runtime"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

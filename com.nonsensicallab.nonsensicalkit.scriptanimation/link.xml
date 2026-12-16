@@ -1,0 +1,5 @@
+<linker>
+  <!-- CineShot Output 不被 Core 引用；WebGL/IL2CPP 不写进包则工厂为空 -->
+  <assembly fullname="NonsensicalKit.CineShot.Output" preserve="all"/>
+  <assembly fullname="NonsensicalKit.CineShot.Output.URP" preserve="all"/>
+</linker>

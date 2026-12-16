@@ -1,0 +1,32 @@
+{
+    "autoReferenced":  true,
+    "includePlatforms":  [
+
+                         ],
+    "references":  [
+                       "Frame.Core",
+                       "UniTask",
+                       "NonsensicalKit.Core.Runtime",
+                       "NonsensicalKit.NaughtyAttributes",
+                       "NonsensicalKit.DigitalTwin.Motion",
+                       "Newtonsoft.Json"
+                   ],
+    "excludePlatforms":  [
+
+                         ],
+    "overrideReferences":  true,
+    "allowUnsafeCode":  false,
+    "precompiledReferences":  [
+                                  "MQTTnet.dll",
+                                  "Newtonsoft.Json.dll"
+                              ],
+    "name":  "Frame.Core.Mqtt",
+    "rootNamespace":  "Frame.Core.Mqtt",
+    "versionDefines":  [
+
+                       ],
+    "defineConstraints":  [
+
+                          ],
+    "noEngineReferences":  false
+}

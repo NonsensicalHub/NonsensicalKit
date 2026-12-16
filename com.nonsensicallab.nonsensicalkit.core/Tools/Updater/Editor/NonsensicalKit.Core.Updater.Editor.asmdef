@@ -1,0 +1,19 @@
+{
+    "name": "NonsensicalKit.Core.Updater.Editor",
+    "rootNamespace": "",
+    "references": [
+        "NonsensicalKit.Core.Runtime",
+        "NonsensicalKit.Core.Tools"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

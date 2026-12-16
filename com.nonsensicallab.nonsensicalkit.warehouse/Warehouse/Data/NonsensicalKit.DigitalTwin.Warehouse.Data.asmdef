@@ -1,0 +1,17 @@
+{
+    "name": "NonsensicalKit.DigitalTwin.Warehouse.Data",
+    "rootNamespace": "NonsensicalKit.DigitalTwin.Warehouse",
+    "references": [
+        "NonsensicalKit.Core.Runtime",
+        "UniTask"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

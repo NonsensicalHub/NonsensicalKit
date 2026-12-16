@@ -1,0 +1,29 @@
+{
+    "name": "NonsensicalKit.UGUI.UIFactory",
+    "rootNamespace": "NonsensicalKit.UGUI.UIFactory",
+    "references": [
+        "NonsensicalKit.Core.Runtime",
+        "NonsensicalKit.UGUI.Items",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [
+        {
+            "name": "com.unity.textmeshpro",
+            "expression": "1.0.0",
+            "define": "TEXTMESHPRO_PRESENT"
+        },
+        {
+            "name": "com.unity.ugui",
+            "expression": "2.0.0",
+            "define": "TEXTMESHPRO_PRESENT"
+        }
+    ],
+    "noEngineReferences": false
+}

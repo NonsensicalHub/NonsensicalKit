@@ -1,0 +1,32 @@
+{
+  "name": "com.nonsensicallab.nonsensicalkit.visualization",
+  "displayName": "NonsensicalKit.Visualization",
+  "author": {
+    "name": "NonsensicalLab"
+  },
+  "version": "1.0.0",
+  "unity": "2021.3",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NonsensicalHub/NonsensicalKit.git",
+    "directory": "com.nonsensicallab.nonsensicalkit.visualization",
+    "gitcode": "https://gitcode.com/NonsensicalLab/NonsensicalKit"
+  },
+  "description": "可视化工具：温度场可视化（含 Shader 与编辑器）与 Scene View 向量可视化示例。只依赖 Core。",
+  "dependencies": {
+    "com.nonsensicallab.nonsensicalkit.core": "1.0.0"
+  },
+  "samples": [
+    {
+      "displayName": "TemperatureVisualization",
+      "description": "温度场可视化示例。",
+      "path": "Samples~/TemperatureVisualization"
+    },
+    {
+      "displayName": "VectorVisualizer",
+      "description": "Scene View 向量可视化工具（Editor + Demo）。",
+      "path": "Samples~/VectorVisualizer"
+    }
+  ]
+}

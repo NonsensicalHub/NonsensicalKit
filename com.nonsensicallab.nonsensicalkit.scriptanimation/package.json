@@ -1,0 +1,37 @@
+{
+  "name": "com.nonsensicallab.nonsensicalkit.scriptanimation",
+  "displayName": "NonsensicalKit.ScriptAnimation",
+  "author": {
+    "name": "NonsensicalLab"
+  },
+  "version": "1.0.0",
+  "unity": "2021.3",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NonsensicalHub/NonsensicalKit.git",
+    "directory": "com.nonsensicallab.nonsensicalkit.scriptanimation",
+    "gitcode": "https://gitcode.com/NonsensicalLab/NonsensicalKit"
+  },
+  "description": "Timeline 脚本动画与电影运镜：路径、叉车、堆垛机、机械臂、开箱、缠膜，以及 CineShot。堆垛机货位解析走 Core 的 ICellPositionProvider。缠膜着色器与运镜景深需要 URP。",
+  "dependencies": {
+    "com.nonsensicallab.nonsensicalkit.core": "1.0.0",
+    "com.unity.cinemachine": "2.10.3",
+    "com.unity.mathematics": "1.2.6",
+    "com.unity.render-pipelines.universal": "12.1.15",
+    "com.unity.splines": "2.1.0",
+    "com.unity.timeline": "1.6.5"
+  },
+  "samples": [
+    {
+      "displayName": "ScriptAnimation",
+      "description": "Timeline script animation demos.",
+      "path": "Samples~/ScriptAnimation"
+    },
+    {
+      "displayName": "CineDemo",
+      "description": "CineShot movie-camera demos.",
+      "path": "Samples~/CineDemo"
+    }
+  ]
+}

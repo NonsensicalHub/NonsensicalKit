@@ -1,0 +1,29 @@
+{
+  "name": "com.nonsensicallab.nonsensicalkit.practicum",
+  "displayName": "NonsensicalKit.Practicum",
+  "author": {
+    "name": "NonsensicalLab"
+  },
+  "version": "1.0.0",
+  "unity": "2021.3",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NonsensicalHub/NonsensicalKit.git",
+    "directory": "com.nonsensicallab.nonsensicalkit.practicum",
+    "gitcode": "https://gitcode.com/NonsensicalLab/NonsensicalKit"
+  },
+  "description": "实训框架：拖拽、交互队列、任务系统、物品与库存。基于 UGUI。",
+  "dependencies": {
+    "com.nonsensicallab.nonsensicalkit.core": "1.0.0",
+    "com.nonsensicallab.nonsensicalkit.ugui": "1.0.0",
+    "com.unity.textmeshpro": "3.0.9"
+  },
+  "samples": [
+    {
+      "displayName": "Sample Training",
+      "description": "示例训练",
+      "path": "Samples~/Sample Training"
+    }
+  ]
+}

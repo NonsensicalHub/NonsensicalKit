@@ -1,0 +1,18 @@
+{
+    "name": "NonsensicalKit.UGUI.Table.ScrollView.Editor",
+    "rootNamespace": "NonsensicalKit.UGUI.Editor.Table",
+    "references": [
+        "NonsensicalKit.UGUI.Table"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
