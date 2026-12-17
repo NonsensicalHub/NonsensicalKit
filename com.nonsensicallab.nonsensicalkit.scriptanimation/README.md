@@ -15,7 +15,7 @@
 | `com.unity.splines` | `2.1.0` |
 | `com.unity.timeline` | `1.6.5` |
 
-Cinemachine、Mathematics、Splines 是 CineShot 用的。`NonsensicalKit.CineShot.Core` 用 versionDefines 区分 Cinemachine `2.8.0`（`CM_2_8_OR_NEWER`）和 `3.x`（`CM_V3_OR_NEWER`）。URP 程序集 `NonsensicalKit.CineShot.Output.URP` 在 URP `12.0.0` 及以上定义 `CINE_URP_PRESENT` 后才编译。脚本动画运行时不引用 Cinemachine 类型。
+Cinemachine、Mathematics、Splines 是 CineShot 用的。`NonsensicalKit.CineShot.Core` 用 versionDefines 区分 Cinemachine `2.8.0`（`CM_2_8_OR_NEWER`）和 `3.x`（`CM_V3_OR_NEWER`）。运镜正式路径是 CM3；CM2 静默适配、不稳定。URP 程序集 `NonsensicalKit.CineShot.Output.URP` 在 URP `12.0.0` 及以上定义 `CINE_URP_PRESENT` 后才编译。脚本动画运行时不引用 Cinemachine 类型。
 
 ## 目录
 

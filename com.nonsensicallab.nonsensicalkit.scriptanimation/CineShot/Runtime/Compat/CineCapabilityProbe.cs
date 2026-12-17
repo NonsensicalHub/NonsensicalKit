@@ -68,22 +68,11 @@ namespace CineShot.Compat
 
         static void EmitSummary(in CineCapabilities c)
         {
+            // CM2 / 无 URP 景深：静默走适配器或空实现，不打 Console。
+            // 版本与降级细节看「兼容性与能力报告」窗口。
             if (!c.CinemachinePresent)
             {
                 WarnOnce.Log("cm.missing", "[Cine 兼容层] 未检测到 Cinemachine，运镜输出将走空实现。");
-                return;
-            }
-
-            if (!c.CinemachineV3)
-            {
-                WarnOnce.Log("cm.v2",
-                    "[Cine 兼容层] 检测到 Cinemachine 2.8，输出走 CM2 适配器，运镜与预览不受影响。");
-            }
-
-            if (!c.UrpVolumeDof)
-            {
-                WarnOnce.Log("dof.null",
-                    "[Cine 兼容层] 当前渲染管线无可写 URP DepthOfField 通道，焦点子系统走 Null。");
             }
         }
     }

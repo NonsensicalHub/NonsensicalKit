@@ -2,7 +2,7 @@
 
 > 常驻、要短。不要整份读 `Docs/变更记录.md`。桌面方案原稿不是实现真相。给人看的用法：`Docs/使用说明.md`。
 
-最后维护：2026-12-16（并入 ScriptAnimation 包）
+最后维护：2026-12-17（CM2 静默、不稳定）
 
 所在 UPM 包：`com.nonsensicallab.nonsensicalkit.scriptanimation`。不要再拆出 `cineshot` 包。程序集名与 `CineShot.*` 命名空间保持不动。
 
@@ -23,7 +23,7 @@ Timeline 电影运镜：片段引用 `ShotAsset`，求解机位后写入一台 C
 
 ## 不变量（不要改回去）
 
-- **C# 9 only**：不用 file-scoped namespace、record、global using、`new()` 目标类型推断以外的新语法。目标兼容 Unity 2021.3 / CM 2.8。
+- **C# 9 only**：不用 file-scoped namespace、record、global using、`new()` 目标类型推断以外的新语法。编译目标 Unity 2021.3。Cinemachine **正式路径是 3.x**；2.8+ 静默走 CM2 适配，兼容不稳定，不要按 CM3 行为验收。
 - Editor 里 `FindObjectsByType` / `FindFirstObjectByType` 必须包 `#if UNITY_2023_1_OR_NEWER`，否则用 `FindObjectsOfType` / `FindObjectOfType`。
 - Cinemachine 只允许出现在 `Runtime/Output` 和 `Runtime/Compat`（`CM_V3_OR_NEWER` / `CM_2_8_OR_NEWER`）。URP 只允许 `Runtime/Output.URP`。Unity Splines 只允许 Editor 且 `#if CINE_SPLINES`；运行时 Evaluate 禁止引用。包依赖写在 ScriptAnimation 的 `package.json`。
 - **禁止** `CinemachineBrain.ManualUpdate`。编辑预览 `PushGameCamera` 只摆 `Camera.main`，不是游戏相机槽。

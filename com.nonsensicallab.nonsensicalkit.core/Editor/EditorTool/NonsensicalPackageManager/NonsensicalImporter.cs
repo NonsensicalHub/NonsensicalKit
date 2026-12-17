@@ -17,6 +17,8 @@ namespace NonsensicalKit.Core.Editor
 
         private const string EditorPrefKeyDoNotAutoShow = "NonsensicalImporter_DoNotAutoShow";
         private const string EditorPrefKeyLastSource = "NonsensicalImporter_LastSource";
+        private const string SessionStateKeyPendingRemoveId = "NonsensicalImporter.PendingRemoveId";
+        private const string SessionStateKeyPendingRemoveName = "NonsensicalImporter.PendingRemoveName";
         internal const string WindowTitle = "Nonsensical Package Manager";
 
         private static readonly string[] TabNames = { "导入包", "包检测" };
@@ -42,9 +44,13 @@ namespace NonsensicalKit.Core.Editor
 
         private NonsensicalKitPackageHost _currentSource = NonsensicalKitPackageHost.GitCode;
         private Vector2 _scrollPosition;
+        [NonSerialized]
         private RemoveRequest _removeRequest;
         private string _removingName;
         private bool _removePollHooked;
+        private static bool _instanceRemovePollHooked;
+        private static bool _pendingRemoveHooked;
+        private static double _pendingRemoveIdleSince;
         private bool _importWasRunning;
         private bool _dontShowAgain;
         private int _tab;
@@ -70,6 +76,12 @@ namespace NonsensicalKit.Core.Editor
             var window = GetWindow<NonsensicalImporter>(false, WindowTitle, true);
             window.minSize = new Vector2(760, 560);
             window.Show();
+        }
+
+        [InitializeOnLoadMethod]
+        private static void ResumePendingRemoveOnLoad()
+        {
+            EditorApplication.delayCall += EnsurePendingRemovePoll;
         }
 
         [InitializeOnLoadMethod]
@@ -154,10 +166,14 @@ namespace NonsensicalKit.Core.Editor
             _importWasRunning = NonsensicalPackageImportSession.IsRunning;
             NonsensicalPackageImportSession.Changed -= OnImportSessionChanged;
             NonsensicalPackageImportSession.Changed += OnImportSessionChanged;
-            if (_removeRequest != null && !_removePollHooked)
+            // 域重载后 Client.Remove 的句柄不能继续用。空请求会被看成已失败，
+            // 导入或剔除触发的重编译都会把它再轮询一遍。
+            if (!_instanceRemovePollHooked)
             {
-                EditorApplication.update += PollRemove;
-                _removePollHooked = true;
+                _removeRequest = null;
+                _removingName = null;
+                _removePollHooked = false;
+                EnsurePendingRemovePoll();
             }
 
             RequestDetectRefresh(false);
@@ -167,6 +183,7 @@ namespace NonsensicalKit.Core.Editor
         {
             _pendingDetectRefresh = false;
             UnhookRemovePoll();
+            EnsurePendingRemovePoll();
             NonsensicalPackageImportSession.Changed -= OnImportSessionChanged;
             EditorUtility.ClearProgressBar();
         }
@@ -1244,17 +1261,20 @@ namespace NonsensicalKit.Core.Editor
             {
                 _removeRequest = Client.Remove(package.PackageId);
                 _removingName = package.DisplayName;
+                RememberPendingRemove(package.PackageId, package.DisplayName);
                 Debug.Log($"开始剔除: {package.DisplayName} ({package.PackageId})");
                 if (!_removePollHooked)
                 {
                     EditorApplication.update += PollRemove;
                     _removePollHooked = true;
+                    _instanceRemovePollHooked = true;
                 }
             }
             catch (Exception ex)
             {
                 _removeRequest = null;
                 _removingName = null;
+                ClearPendingRemove();
                 Debug.LogError($"请求剔除包失败 ({package.DisplayName}): {ex.Message}");
                 EditorUtility.DisplayDialog("剔除失败", ex.Message, "OK");
             }
@@ -1265,6 +1285,7 @@ namespace NonsensicalKit.Core.Editor
             if (this == null || _removeRequest == null)
             {
                 UnhookRemovePoll();
+                EnsurePendingRemovePoll();
                 return;
             }
 
@@ -1279,6 +1300,7 @@ namespace NonsensicalKit.Core.Editor
                 _removeRequest = null;
                 _removingName = null;
                 UnhookRemovePoll();
+                EnsurePendingRemovePoll();
                 return;
             }
 
@@ -1296,8 +1318,10 @@ namespace NonsensicalKit.Core.Editor
 
             bool success = false;
             string error = null;
+            string packageId = null;
             try
             {
+                packageId = request.PackageIdOrName;
                 success = request.Status == StatusCode.Success;
                 if (!success && request.Error != null)
                 {
@@ -1309,17 +1333,30 @@ namespace NonsensicalKit.Core.Editor
                 error = ex.Message;
             }
 
+            if (string.IsNullOrEmpty(name))
+            {
+                name = packageId;
+            }
+
             if (success)
             {
+                ClearPendingRemove();
                 Debug.Log($"<color=green>已剔除:</color> {name}");
                 ShowNotification(new GUIContent("已剔除 " + name), 2f);
             }
             else if (string.IsNullOrEmpty(name))
             {
-                Debug.LogWarning("已忽略失效的剔除请求。编辑器重编译后 Package Manager 请求不能继续，未改动已安装的包。");
+                EnsurePendingRemovePoll();
+            }
+            else if (TryReadPackageListed(packageId, out bool stillListed) && !stillListed)
+            {
+                ClearPendingRemove();
+                Debug.Log($"<color=green>已剔除:</color> {name}");
+                ShowNotification(new GUIContent("已剔除 " + name), 2f);
             }
             else
             {
+                ClearPendingRemove();
                 if (string.IsNullOrEmpty(error))
                 {
                     error = "未知错误";
@@ -1357,13 +1394,167 @@ namespace NonsensicalKit.Core.Editor
 
         private void UnhookRemovePoll()
         {
-            if (!_removePollHooked)
+            if (!_removePollHooked && !_instanceRemovePollHooked)
             {
                 return;
             }
 
             EditorApplication.update -= PollRemove;
             _removePollHooked = false;
+            _instanceRemovePollHooked = false;
+        }
+
+        private static void RememberPendingRemove(string packageId, string displayName)
+        {
+            SessionState.SetString(SessionStateKeyPendingRemoveId, packageId ?? string.Empty);
+            SessionState.SetString(SessionStateKeyPendingRemoveName, displayName ?? string.Empty);
+        }
+
+        private static void ClearPendingRemove()
+        {
+            SessionState.EraseString(SessionStateKeyPendingRemoveId);
+            SessionState.EraseString(SessionStateKeyPendingRemoveName);
+            _pendingRemoveIdleSince = 0d;
+        }
+
+        private static void EnsurePendingRemovePoll()
+        {
+            if (_instanceRemovePollHooked)
+            {
+                return;
+            }
+
+            if (string.IsNullOrEmpty(SessionState.GetString(SessionStateKeyPendingRemoveId, string.Empty)))
+            {
+                return;
+            }
+
+            if (_pendingRemoveHooked)
+            {
+                return;
+            }
+
+            _pendingRemoveHooked = true;
+            _pendingRemoveIdleSince = 0d;
+            EditorApplication.update -= PollPendingRemove;
+            EditorApplication.update += PollPendingRemove;
+        }
+
+        private static bool TryReadPackageListed(string packageId, out bool listed)
+        {
+            listed = false;
+            if (string.IsNullOrEmpty(packageId))
+            {
+                return false;
+            }
+
+            string manifestPath = Path.Combine(Application.dataPath, "..", "Packages", "manifest.json");
+            if (!File.Exists(manifestPath))
+            {
+                return false;
+            }
+
+            try
+            {
+                string manifest = File.ReadAllText(manifestPath);
+                listed = NonsensicalKitPackageManifestUtil.TryGetDependency(manifest, packageId, out _);
+                return true;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
+        private static void UnhookPendingRemovePoll()
+        {
+            if (!_pendingRemoveHooked)
+            {
+                return;
+            }
+
+            EditorApplication.update -= PollPendingRemove;
+            _pendingRemoveHooked = false;
+            _pendingRemoveIdleSince = 0d;
+        }
+
+        /// <summary>
+        /// 域重载之后不能再读 Client.Remove。清单里已经没有这个包，就是剔除完成了。
+        /// </summary>
+        private static void PollPendingRemove()
+        {
+            if (EditorApplication.isCompiling
+                || EditorApplication.isUpdating
+                || EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                _pendingRemoveIdleSince = 0d;
+                return;
+            }
+
+            string packageId = SessionState.GetString(SessionStateKeyPendingRemoveId, string.Empty);
+            if (string.IsNullOrEmpty(packageId))
+            {
+                UnhookPendingRemovePoll();
+                return;
+            }
+
+            if (_pendingRemoveIdleSince <= 0d)
+            {
+                _pendingRemoveIdleSince = EditorApplication.timeSinceStartup;
+                return;
+            }
+
+            double idleFor = EditorApplication.timeSinceStartup - _pendingRemoveIdleSince;
+            if (idleFor < 0.75d)
+            {
+                return;
+            }
+
+            if (!TryReadPackageListed(packageId, out bool listed))
+            {
+                return;
+            }
+
+            if (listed && idleFor < 5d)
+            {
+                return;
+            }
+
+            string displayName = SessionState.GetString(SessionStateKeyPendingRemoveName, packageId);
+            if (string.IsNullOrEmpty(displayName))
+            {
+                displayName = packageId;
+            }
+
+            ClearPendingRemove();
+            UnhookPendingRemovePoll();
+            if (!listed)
+            {
+                Debug.Log($"<color=green>已剔除:</color> {displayName}");
+            }
+            else
+            {
+                const string error = "重编译结束后清单里仍有这个包";
+                Debug.LogError($"剔除失败 ({displayName}): {error}");
+                QueueRemoveFailureDialog(displayName, error);
+            }
+
+            NonsensicalImporter[] windows = Resources.FindObjectsOfTypeAll<NonsensicalImporter>();
+            for (int i = 0; i < windows.Length; i++)
+            {
+                NonsensicalImporter window = windows[i];
+                if (window == null)
+                {
+                    continue;
+                }
+
+                if (!listed)
+                {
+                    window.ShowNotification(new GUIContent("已剔除 " + displayName), 2f);
+                }
+
+                window.RequestDetectRefresh(false);
+            }
         }
 
         private void CancelImport()

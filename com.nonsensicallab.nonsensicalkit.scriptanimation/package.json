@@ -13,13 +13,12 @@
     "directory": "com.nonsensicallab.nonsensicalkit.scriptanimation",
     "gitcode": "https://gitcode.com/NonsensicalLab/NonsensicalKit.git"
   },
-  "description": "Timeline 脚本动画与电影运镜：路径、叉车、堆垛机、机械臂、开箱、缠膜，以及 CineShot。堆垛机货位解析走 Core 的 ICellPositionProvider。缠膜着色器与运镜景深需要 URP。",
+  "description": "Timeline \u811a\u672c\u52a8\u753b\u4e0e\u7535\u5f71\u8fd0\u955c\uff1a\u8def\u5f84\u3001\u53c9\u8f66\u3001\u5806\u579b\u673a\u3001\u673a\u68b0\u81c2\u3001\u5f00\u7bb1\u3001\u7f20\u819c\uff0c\u4ee5\u53ca CineShot\u3002\u5806\u579b\u673a\u8d27\u4f4d\u89e3\u6790\u8d70 Core \u7684 ICellPositionProvider\u3002\u7f20\u819c\u7740\u8272\u5668\u4e0e\u8fd0\u955c\u666f\u6df1\u9700\u8981 URP\u3002",
   "dependencies": {
     "com.nonsensicallab.nonsensicalkit.core": "1.0.0",
     "com.unity.cinemachine": "2.10.3",
     "com.unity.mathematics": "1.2.6",
     "com.unity.render-pipelines.universal": "12.1.15",
-    "com.unity.splines": "2.1.0",
     "com.unity.timeline": "1.6.5"
   },
   "samples": [
