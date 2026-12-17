@@ -72,9 +72,11 @@ namespace NonsensicalKit.Core
                 case RuntimePlatform.PS5:
                     return "PS5";
                 case RuntimePlatform.EmbeddedLinuxArm64:
-                case RuntimePlatform.EmbeddedLinuxArm32:
                 case RuntimePlatform.EmbeddedLinuxX64:
+#if !UNITY_6000_0_OR_NEWER
+                case RuntimePlatform.EmbeddedLinuxArm32:
                 case RuntimePlatform.EmbeddedLinuxX86:
+#endif
                     return "EmbeddedLinux";
                 default:
                     return "UnKnow";

@@ -21,11 +21,15 @@ namespace NonsensicalKit.Core.Editor
 
     /// <summary>
     /// 独立于窗口的导入会话：不使用模态进度条，跨域重载续跑，失败后等编辑器空闲再继续。
+    /// 后台进度用 Unmanaged，域重载后复用同一条，避免每个包重载都留下一条 Cancelled。
     /// </summary>
     [InitializeOnLoad]
     public static class NonsensicalPackageImportSession
     {
         private const string SessionStateKey = "NonsensicalPackageImportSession.Snapshot";
+        private const string ProgressIdKey = "NonsensicalPackageImportSession.ProgressId";
+        private const string ImportProgressTitle = "导入 NonsensicalKit Git 包";
+        private const string UpdateProgressTitle = "更新 NonsensicalKit Git 包";
 
         private static NonsensicalPackageImportMachine _machine;
         private static AddRequest _request;
@@ -732,22 +736,128 @@ namespace NonsensicalKit.Core.Editor
             _watchedCurrent = int.MinValue;
         }
 
+        private static string ProgressTitle =>
+            _machine != null && !string.IsNullOrEmpty(_machine.Revision)
+                ? UpdateProgressTitle
+                : ImportProgressTitle;
+
         private static void StartEditorProgress()
         {
-            FinishEditorProgress();
-            string title = _machine != null && !string.IsNullOrEmpty(_machine.Revision)
-                ? "更新 NonsensicalKit Git 包"
-                : "导入 NonsensicalKit Git 包";
-            _progressId = Progress.Start(
-                title,
-                ProgressLabel,
-                Progress.Options.Sticky);
-            Progress.RegisterCancelCallback(_progressId, () =>
+            // 不在这里 Finish。域重载会把静态 id 清掉，但 Unmanaged 进度还在，应接回同一条。
+            if (!TryAttachEditorProgress())
             {
-                RequestCancel();
-                return true;
-            });
+                _progressId = -1;
+            }
+
+            RemoveStaleCanceledProgress();
+            if (IsTrackedProgressRunning())
+            {
+                ReportEditorProgress();
+                return;
+            }
+
+            _progressId = Progress.Start(
+                ProgressTitle,
+                ProgressLabel,
+                Progress.Options.Sticky | Progress.Options.Unmanaged);
+            RememberProgressId();
+            RegisterEditorProgressCancel();
             ReportEditorProgress();
+        }
+
+        private static bool TryAttachEditorProgress()
+        {
+            int id = SessionState.GetInt(ProgressIdKey, -1);
+            if (id < 0 || !Progress.Exists(id) || Progress.GetStatus(id) != Progress.Status.Running)
+            {
+                return false;
+            }
+
+            _progressId = id;
+            RegisterEditorProgressCancel();
+            return true;
+        }
+
+        private static bool IsTrackedProgressRunning()
+        {
+            return _progressId >= 0
+                   && Progress.Exists(_progressId)
+                   && Progress.GetStatus(_progressId) == Progress.Status.Running;
+        }
+
+        private static void RememberProgressId()
+        {
+            if (_progressId < 0)
+            {
+                SessionState.EraseInt(ProgressIdKey);
+                return;
+            }
+
+            SessionState.SetInt(ProgressIdKey, _progressId);
+        }
+
+        private static void RegisterEditorProgressCancel()
+        {
+            if (_progressId < 0 || !Progress.Exists(_progressId))
+            {
+                return;
+            }
+
+            // 域重载后旧委托失效，先卸再挂，避免点取消时打到已经死掉的回调。
+            Progress.UnregisterCancelCallback(_progressId);
+            Progress.RegisterCancelCallback(_progressId, OnEditorProgressCancel);
+        }
+
+        private static bool OnEditorProgressCancel()
+        {
+            RequestCancel();
+            return true;
+        }
+
+        private static bool IsOwnProgressName(string name)
+        {
+            return name == ImportProgressTitle || name == UpdateProgressTitle;
+        }
+
+        /// <summary>
+        /// 清掉本功能留下的 Cancelled。Managed 进度会在每次域重载时被取消并粘住，不删就会堆满后台任务。
+        /// </summary>
+        private static void RemoveStaleCanceledProgress()
+        {
+            try
+            {
+                int count = Progress.GetCount();
+                var stale = new List<int>(count);
+                for (int i = 0; i < count; i++)
+                {
+                    int id = Progress.GetId(i);
+                    if (id < 0 || id == _progressId || !Progress.Exists(id))
+                    {
+                        continue;
+                    }
+
+                    if (Progress.GetStatus(id) != Progress.Status.Canceled)
+                    {
+                        continue;
+                    }
+
+                    if (!IsOwnProgressName(Progress.GetName(id)))
+                    {
+                        continue;
+                    }
+
+                    stale.Add(id);
+                }
+
+                for (int i = 0; i < stale.Count; i++)
+                {
+                    Progress.Remove(stale[i], true);
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.LogException(ex);
+            }
         }
 
         private static void ReportEditorProgress()
@@ -762,30 +872,28 @@ namespace NonsensicalKit.Core.Editor
 
         private static void FinishEditorProgress()
         {
-            if (_progressId < 0)
+            int id = _progressId;
+            _progressId = -1;
+            SessionState.EraseInt(ProgressIdKey);
+            if (id < 0 || !Progress.Exists(id))
             {
                 return;
             }
 
-            if (Progress.Exists(_progressId))
+            Progress.Status status = Progress.Status.Succeeded;
+            if (_machine != null)
             {
-                Progress.Status status = Progress.Status.Succeeded;
-                if (_machine != null)
+                if (_machine.Phase == NonsensicalPackageImportPhase.Aborted)
                 {
-                    if (_machine.Phase == NonsensicalPackageImportPhase.Aborted)
-                    {
-                        status = Progress.Status.Canceled;
-                    }
-                    else if (_machine.Failed.Count > 0)
-                    {
-                        status = Progress.Status.Failed;
-                    }
+                    status = Progress.Status.Canceled;
                 }
-
-                Progress.Finish(_progressId, status);
+                else if (_machine.Failed.Count > 0)
+                {
+                    status = Progress.Status.Failed;
+                }
             }
 
-            _progressId = -1;
+            Progress.Finish(id, status);
         }
 
         private static void RaiseChanged()
