@@ -270,9 +270,26 @@ namespace NonsensicalKit.Core.Editor.Tests
             Assert.AreEqual(machine.Phase, restored.Phase);
             Assert.AreEqual(machine.CurrentIndex, restored.CurrentIndex);
             Assert.AreEqual(machine.Host, restored.Host);
+            Assert.AreEqual(string.Empty, restored.Revision);
             CollectionAssert.AreEqual(machine.Failed.ToArray(), restored.Failed.ToArray());
             CollectionAssert.AreEqual(machine.Pending.ToArray(), restored.Pending.ToArray());
             Assert.AreEqual(3, restored.Total);
+        }
+
+        [Test]
+        public void Snapshot_RoundTrip_PreservesRevision()
+        {
+            const string revision = "0123456789abcdef0123456789abcdef01234567";
+            var machine = NonsensicalPackageImportMachine.Start(
+                NonsensicalKitPackageHost.GitHub,
+                new[] { 1, 2 },
+                "  " + revision + "  ");
+            Assert.AreEqual(revision, machine.Revision);
+            var restored = NonsensicalPackageImportMachine.Restore(machine.ToSnapshot());
+            Assert.AreEqual(revision, restored.Revision);
+            Assert.AreEqual(NonsensicalKitPackageHost.GitHub, restored.Host);
+            Assert.AreEqual(1, restored.CurrentIndex);
+            CollectionAssert.AreEqual(new[] { 2 }, restored.Pending.ToArray());
         }
 
         private static NonsensicalPackageImportMachine StartAdding(params int[] indices)

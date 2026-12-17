@@ -45,11 +45,15 @@ Core 示例：
 https://github.com/NonsensicalHub/NonsensicalKit.git?path=com.nonsensicallab.nonsensicalkit.core
 ```
 
-依赖写在各包的 `package.json`。Core 依赖 UniTask：
+依赖写在各包的 `package.json`。**从 Git URL 安装时，`dependencies` 只能写 SemVer，不能写 Git URL**（否则 UPM 报 `Expected a 'SemVer' compatible value`）。
+
+UniTask 不在 Unity 官方源。请先在工程里添加 UniTask，再添加本仓库的包：
 
 ```
 https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask
 ```
+
+工程 `Packages/manifest.json` 里可以继续用上面这条 Git URL。各 kit 的 `package.json` 只声明 `"com.cysharp.unitask": "2.3.1"`。也可以配 [OpenUPM](https://openupm.com/packages/com.cysharp.unitask/) 从 registry 解析该版本。
 
 ## 示例
 

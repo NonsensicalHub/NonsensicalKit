@@ -10,6 +10,12 @@
 
 `package.json` 的 `repository.url` 写仓库根。`repository.directory` 写包文件夹名，就是仓库根下的目录。GitHub 在 `repository.url`，GitCode 在 `repository.gitcode`。
 
+Unity 不允许 Git 包的 `dependencies` 再写 Git URL。先在目标工程添加 UniTask，再添加本包：
+
+```
+https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask
+```
+
 别的工程在 Package Manager 里选 **Add package from git URL**。仓库根是这两条：
 
 - `https://github.com/NonsensicalHub/NonsensicalKit.git`
@@ -29,7 +35,7 @@
 
 | 包 | 版本 |
 | --- | --- |
-| `com.cysharp.unitask` | `https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask` |
+| `com.cysharp.unitask` | `2.3.1`（工程侧用 Git URL 或 OpenUPM 提供） |
 | `com.unity.inputsystem` | `1.7.0` |
 | `com.unity.nuget.newtonsoft-json` | `3.2.1` |
 | `com.unity.textmeshpro` | `3.0.9` |

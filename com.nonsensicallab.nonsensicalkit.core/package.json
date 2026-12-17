@@ -15,7 +15,7 @@
   },
   "description": "NonsensicalKit.Core为NonsensicalKit的核心包，此工具集的任意其他包都依赖于此包。\r\n此包包含项目简易框架、各种工具类，以及 NaughtyAttributes Inspector 特性。\n兼容2021.3到6000.0\n依赖 UniTask。摄像机/角色控制器已迁至 gameplay。",
   "dependencies": {
-    "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask",
+    "com.cysharp.unitask": "2.3.1",
     "com.unity.inputsystem": "1.7.0",
     "com.unity.nuget.newtonsoft-json": "3.2.1",
     "com.unity.textmeshpro": "3.0.9"

@@ -47,6 +47,7 @@ namespace NonsensicalKit.Core.Editor
         public int Total;
         public int StartAddRejects;
         public string AbortReason = string.Empty;
+        public string Revision = string.Empty;
     }
 
     /// <summary>
@@ -72,6 +73,7 @@ namespace NonsensicalKit.Core.Editor
         }
 
         public NonsensicalKitPackageHost Host { get; private set; }
+        public string Revision { get; private set; } = string.Empty;
         public NonsensicalPackageImportPhase Phase { get; private set; }
         public int Total { get; private set; }
         public int CurrentIndex => _currentIndex;
@@ -86,9 +88,15 @@ namespace NonsensicalKit.Core.Editor
 
         public static NonsensicalPackageImportMachine Start(NonsensicalKitPackageHost host, IEnumerable<int> indices)
         {
+            return Start(host, indices, null);
+        }
+
+        public static NonsensicalPackageImportMachine Start(NonsensicalKitPackageHost host, IEnumerable<int> indices, string revision)
+        {
             var machine = new NonsensicalPackageImportMachine
             {
-                Host = host
+                Host = host,
+                Revision = string.IsNullOrWhiteSpace(revision) ? string.Empty : revision.Trim()
             };
 
             if (indices != null)
@@ -127,6 +135,7 @@ namespace NonsensicalKit.Core.Editor
             }
 
             machine.Host = (NonsensicalKitPackageHost)snapshot.Host;
+            machine.Revision = snapshot.Revision ?? string.Empty;
             machine.Phase = (NonsensicalPackageImportPhase)snapshot.Phase;
             machine._currentIndex = snapshot.CurrentIndex;
             machine.Total = snapshot.Total;
@@ -172,7 +181,8 @@ namespace NonsensicalKit.Core.Editor
                 Unattempted = _unattempted.ToArray(),
                 Total = Total,
                 StartAddRejects = _startAddRejects,
-                AbortReason = AbortReason ?? string.Empty
+                AbortReason = AbortReason ?? string.Empty,
+                Revision = Revision ?? string.Empty
             };
         }
 
@@ -185,7 +195,7 @@ namespace NonsensicalKit.Core.Editor
 
             if (context.CancelRequested)
             {
-                Abort("用户取消了导入。");
+                Abort("用户取消了。");
                 return NonsensicalPackageImportCommand.Wait;
             }
 

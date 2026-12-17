@@ -15,7 +15,7 @@
   },
   "description": "仓储/冷链业务件（基于 Frame）：货位交互、库存与设备信息 UI、实时告警、网络请求、ColorPicker、ZCalendar 搜索。",
   "dependencies": {
-    "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask",
+    "com.cysharp.unitask": "2.3.1",
     "com.nonsensicallab.nonsensicalkit.core": "1.0.0",
     "com.nonsensicallab.nonsensicalkit.daglogic": "1.0.0",
     "com.nonsensicallab.nonsensicalkit.digitaltwin": "1.0.0",

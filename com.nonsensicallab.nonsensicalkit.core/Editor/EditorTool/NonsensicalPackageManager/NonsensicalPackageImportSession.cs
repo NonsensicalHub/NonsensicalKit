@@ -48,6 +48,8 @@ namespace NonsensicalKit.Core.Editor
 
         public static bool IsRunning => _machine != null && _machine.IsRunning;
 
+        public static string PinnedRevision => _machine == null ? string.Empty : _machine.Revision ?? string.Empty;
+
         public static bool HasFinishedResult => _machine != null && !_machine.IsRunning;
 
         public static bool FinishedAsWarning =>
@@ -92,7 +94,7 @@ namespace NonsensicalKit.Core.Editor
                 string name = GetDisplayName(_machine.CurrentIndex);
                 int done = _machine.SettledCount;
                 string phase = _machine.Phase == NonsensicalPackageImportPhase.Adding
-                    ? "正在导入"
+                    ? "正在" + ActionName
                     : "等待继续";
                 return $"{phase} {name}（{done}/{_machine.Total}） 成功 {_machine.Succeeded.Count}  跳过 {_machine.Skipped.Count}  失败 {_machine.Failed.Count}";
             }
@@ -158,6 +160,11 @@ namespace NonsensicalKit.Core.Editor
 
         public static bool TryBegin(NonsensicalKitPackageHost host, int[] indices, out string error)
         {
+            return TryBegin(host, indices, null, out error);
+        }
+
+        public static bool TryBegin(NonsensicalKitPackageHost host, int[] indices, string revision, out string error)
+        {
             error = null;
             if (IsRunning)
             {
@@ -171,7 +178,7 @@ namespace NonsensicalKit.Core.Editor
                 return false;
             }
 
-            _machine = NonsensicalPackageImportMachine.Start(host, indices);
+            _machine = NonsensicalPackageImportMachine.Start(host, indices, revision);
             if (_machine.Total == 0)
             {
                 _machine = null;
@@ -188,7 +195,11 @@ namespace NonsensicalKit.Core.Editor
             Persist();
             EnsurePolling();
             RaiseChanged();
-            Debug.Log($"开始顺序导入 {_machine.Total} 个包 (来源: {host})...");
+            string verb = string.IsNullOrEmpty(_machine.Revision) ? "顺序导入" : "更新";
+            string revisionNote = string.IsNullOrEmpty(_machine.Revision)
+                ? string.Empty
+                : "，提交 " + ShortRevision(_machine.Revision);
+            Debug.Log($"开始{verb} {_machine.Total} 个包 (来源: {host}{revisionNote})...");
             return true;
         }
 
@@ -238,7 +249,8 @@ namespace NonsensicalKit.Core.Editor
             ResetFrameWatch();
             StartEditorProgress();
             EnsurePolling();
-            Debug.Log($"检测到未完成的包导入，已在域重载后继续（来源: {_machine.Host}）。");
+            string verb = string.IsNullOrEmpty(_machine.Revision) ? "导入" : "更新";
+            Debug.Log($"检测到未完成的包{verb}，已在域重载后继续（来源: {_machine.Host}）。");
             RaiseChanged();
             ShowImporterWindow();
         }
@@ -569,7 +581,31 @@ namespace NonsensicalKit.Core.Editor
             }
 
             string url = packages[index].GetUrl(_machine.Host);
-            return url == null ? string.Empty : url.Trim();
+            if (string.IsNullOrEmpty(url))
+            {
+                return string.Empty;
+            }
+
+            url = url.Trim();
+            if (!string.IsNullOrEmpty(_machine.Revision))
+            {
+                url = NonsensicalKitTrackedPackage.BuildGitUrl(url, _machine.Revision);
+            }
+
+            return url;
+        }
+
+        private static string ActionName =>
+            _machine != null && !string.IsNullOrEmpty(_machine.Revision) ? "更新" : "导入";
+
+        private static string ShortRevision(string revision)
+        {
+            if (string.IsNullOrEmpty(revision) || revision.Length <= 12)
+            {
+                return revision ?? string.Empty;
+            }
+
+            return revision.Substring(0, 12);
         }
 
         private static string GetDisplayName(int index)
@@ -589,7 +625,7 @@ namespace NonsensicalKit.Core.Editor
             string url = GetCurrentUrl();
             if (success)
             {
-                Debug.Log($"<color=green>导入成功:</color> {name} ({url})");
+                Debug.Log($"<color=green>{ActionName}成功:</color> {name} ({url})");
             }
             else if (skip)
             {
@@ -603,7 +639,7 @@ namespace NonsensicalKit.Core.Editor
                     message = "未知错误";
                 }
 
-                Debug.LogError($"<color=red>导入失败:</color> {name} ({url}) - {message}");
+                Debug.LogError($"<color=red>{ActionName}失败:</color> {name} ({url}) - {message}");
             }
         }
 
@@ -620,7 +656,7 @@ namespace NonsensicalKit.Core.Editor
                 string waitHint = _machine.Phase == NonsensicalPackageImportPhase.WaitingToStart
                     ? "等待编辑器空闲后继续"
                     : "正在向 Package Manager 请求";
-                return $"{waitHint}：{name}（来源 {_machine.Host}）。已成功 {_machine.Succeeded.Count}，跳过 {_machine.Skipped.Count}，失败 {_machine.Failed.Count}，共 {_machine.Total}。可点「停止导入」取消后续包。";
+                return $"{waitHint}：{name}（来源 {_machine.Host}）。已成功 {_machine.Succeeded.Count}，跳过 {_machine.Skipped.Count}，失败 {_machine.Failed.Count}，共 {_machine.Total}。可点「停止{ActionName}」取消后续包。";
             }
 
             return BuildSummary();
@@ -636,7 +672,7 @@ namespace NonsensicalKit.Core.Editor
             var sb = new System.Text.StringBuilder();
             if (_machine.Phase == NonsensicalPackageImportPhase.Aborted)
             {
-                sb.Append("导入已停止。");
+                sb.Append(ActionName).Append("已停止。");
                 if (!string.IsNullOrEmpty(_machine.AbortReason))
                 {
                     sb.Append('\n').Append(_machine.AbortReason);
@@ -644,13 +680,13 @@ namespace NonsensicalKit.Core.Editor
             }
             else
             {
-                sb.Append($"导入完成：成功 {_machine.Succeeded.Count}/{_machine.Total}，跳过 {_machine.Skipped.Count}，失败 {_machine.Failed.Count}。");
+                sb.Append($"{ActionName}完成：成功 {_machine.Succeeded.Count}/{_machine.Total}，跳过 {_machine.Skipped.Count}，失败 {_machine.Failed.Count}。");
             }
 
             AppendNamedList(sb, "成功", _machine.Succeeded);
             AppendNamedList(sb, "跳过（本地已存在）", _machine.Skipped);
             AppendNamedList(sb, "失败", _machine.Failed);
-            AppendNamedList(sb, "未导入", _machine.Unattempted);
+            AppendNamedList(sb, "未" + ActionName, _machine.Unattempted);
             sb.Append("详情见 Console。");
             return sb.ToString();
         }
@@ -699,8 +735,11 @@ namespace NonsensicalKit.Core.Editor
         private static void StartEditorProgress()
         {
             FinishEditorProgress();
+            string title = _machine != null && !string.IsNullOrEmpty(_machine.Revision)
+                ? "更新 NonsensicalKit Git 包"
+                : "导入 NonsensicalKit Git 包";
             _progressId = Progress.Start(
-                "导入 NonsensicalKit Git 包",
+                title,
                 ProgressLabel,
                 Progress.Options.Sticky);
             Progress.RegisterCancelCallback(_progressId, () =>

@@ -10,7 +10,7 @@ XCharts 不在本包，也不在 Frame Sample 里。插件在宿主 `Assets/Thir
 
 | 包 | 版本 |
 | --- | --- |
-| `com.cysharp.unitask` | git：`https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask` |
+| `com.cysharp.unitask` | `2.3.1`（工程侧用 Git URL 或 OpenUPM 提供） |
 | `com.nonsensicallab.nonsensicalkit.core` | `1.0.0` |
 | `com.nonsensicallab.nonsensicalkit.daglogic` | `1.0.0` |
 | `com.nonsensicallab.nonsensicalkit.digitaltwin` | `1.0.0` |

@@ -16,7 +16,7 @@
 | `com.nonsensicallab.nonsensicalkit.ugui` | `1.0.0` |
 | `com.nonsensicallab.nonsensicalkit.warehouse` | `1.0.0` |
 | `com.unity.textmeshpro` | `3.0.9` |
-| `com.cysharp.unitask` | `https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask` |
+| `com.cysharp.unitask` | `2.3.1`（工程侧用 Git URL 或 OpenUPM 提供） |
 
 ## 目录
 

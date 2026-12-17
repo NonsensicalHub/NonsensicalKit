@@ -31,7 +31,8 @@ namespace NonsensicalKit.Core.Editor
             "「还原 hooksPath」取消本仓库的 core.hooksPath，Git 改回默认 .git/hooks；原先自定义目录里的钩子不再执行。\n" +
             "钩子不会随仓库自动生效，同事克隆后需各自配置一次。紧急绕过：git commit --no-verify。\n" +
             "本窗口在 Core 包里：把 Core 改回 Git 并勾选刷新会卸载当前 Core，窗口可能关掉。只改文件、不刷新则仍用已加载的本地 Core。\n" +
-            "「导入包」每一行的「导入」「剔除」只作用于该包。剔除只从 Packages 清单移除，不删除磁盘上的源码目录。嵌入包（Packages/包名）不能用 Git 覆盖，也不能只从清单剔除。";
+            "「导入包」每一行的「导入」「剔除」只作用于该包。剔除只从 Packages 清单移除，不删除磁盘上的源码目录。嵌入包（Packages/包名）不能用 Git 覆盖，也不能只从清单剔除。\n" +
+            "「更新已导入」只处理清单里已经是 Git 地址的包，按当前包源查远程最新提交再逐个安装。本地包和嵌入包不会改。";
 
         private const float ImportStatusColumnWidth = 96f;
 
@@ -233,6 +234,7 @@ namespace NonsensicalKit.Core.Editor
             EditorGUILayout.EndHorizontal();
 
             int missingCount = CountMissingPackages();
+            int importedCount = CountImportedPackages();
             string summary;
             if (_detectStatuses == null)
             {
@@ -324,7 +326,20 @@ namespace NonsensicalKit.Core.Editor
 
             EditorGUI.EndDisabledGroup();
 
-            string cancelLabel = NonsensicalPackageImportSession.IsRunning ? "停止导入" : "取消";
+            EditorGUI.BeginDisabledGroup(IsPackageOperationBusy || importedCount == 0);
+            string updateImportedLabel = importedCount > 0 ? $"更新已导入（{importedCount}）" : "更新已导入";
+            if (GUILayout.Button(
+                    new GUIContent(updateImportedLabel, "把清单里已是 Git 地址的包更新到当前包源的最新提交。本地包和嵌入包不会改。"),
+                    GUILayout.Height(30)))
+            {
+                StartUpdateImported();
+            }
+
+            EditorGUI.EndDisabledGroup();
+
+            string cancelLabel = !NonsensicalPackageImportSession.IsRunning
+                ? "取消"
+                : string.IsNullOrEmpty(NonsensicalPackageImportSession.PinnedRevision) ? "停止导入" : "停止更新";
             EditorGUI.BeginDisabledGroup(_removeRequest != null);
             if (GUILayout.Button(cancelLabel, GUILayout.Height(30)))
             {
@@ -1001,6 +1016,31 @@ namespace NonsensicalKit.Core.Editor
             return count;
         }
 
+        private int CountImportedPackages()
+        {
+            if (_detectStatuses == null)
+            {
+                return 0;
+            }
+
+            int count = 0;
+            int total = Math.Min(_detectStatuses.Count, NonsensicalKitTrackedPackages.All.Length);
+            for (int i = 0; i < total; i++)
+            {
+                if (NonsensicalPackageImportSession.IsEmbeddedInProject(i))
+                {
+                    continue;
+                }
+
+                if (_detectStatuses[i].Kind == NonsensicalKitPackageSourceKind.Git)
+                {
+                    count++;
+                }
+            }
+
+            return count;
+        }
+
         private bool IsPackageInstalled(int index)
         {
             if (NonsensicalPackageImportSession.IsEmbeddedInProject(index))
@@ -1078,6 +1118,81 @@ namespace NonsensicalKit.Core.Editor
             }
 
             StartImport(indices.ToArray());
+        }
+
+        private void StartUpdateImported()
+        {
+            var indices = new List<int>();
+            bool includesCore = false;
+            if (_detectStatuses != null)
+            {
+                int total = Math.Min(_detectStatuses.Count, NonsensicalKitTrackedPackages.All.Length);
+                for (int i = 0; i < total; i++)
+                {
+                    if (NonsensicalPackageImportSession.IsEmbeddedInProject(i))
+                    {
+                        continue;
+                    }
+
+                    if (_detectStatuses[i].Kind != NonsensicalKitPackageSourceKind.Git)
+                    {
+                        continue;
+                    }
+
+                    indices.Add(i);
+                    if (NonsensicalKitTrackedPackages.All[i].IsCore)
+                    {
+                        includesCore = true;
+                    }
+                }
+            }
+
+            if (indices.Count == 0)
+            {
+                EditorUtility.DisplayDialog("无需更新", "没有已导入的 Git 包。本地包和嵌入包不会在这里更新。", "OK");
+                return;
+            }
+
+            string coreNote = includesCore
+                ? "\n\n包含 Core。更新 Core 会重新加载脚本，窗口可能关掉，更新会在重载后继续。"
+                : string.Empty;
+            if (!EditorUtility.DisplayDialog(
+                    "更新已导入",
+                    $"按 {_currentSource} 查询远程最新提交，并更新 {indices.Count} 个已导入的包。本地包和嵌入包不会改。{coreNote}",
+                    "更新",
+                    "取消"))
+            {
+                return;
+            }
+
+            string root = _currentSource == NonsensicalKitPackageHost.GitHub
+                ? NonsensicalKitTrackedPackages.GitHubRoot
+                : NonsensicalKitTrackedPackages.GitCodeRoot;
+            EditorUtility.DisplayProgressBar("更新已导入", "正在查询远程最新提交…", 0.4f);
+            bool found;
+            string hash;
+            string queryError;
+            try
+            {
+                found = NonsensicalGitCli.TryGetRemoteHash(root, null, out hash, out queryError);
+            }
+            finally
+            {
+                EditorUtility.ClearProgressBar();
+            }
+
+            if (!found)
+            {
+                EditorUtility.DisplayDialog("无法更新", "查询远程最新提交失败：" + queryError, "OK");
+                return;
+            }
+
+            EditorPrefs.SetBool(EditorPrefKeyDoNotAutoShow, _dontShowAgain);
+            EditorPrefs.SetString(EditorPrefKeyLastSource, _currentSource.ToString());
+            if (!NonsensicalPackageImportSession.TryBegin(_currentSource, indices.ToArray(), hash, out string error))
+            {
+                EditorUtility.DisplayDialog("无法开始更新", error, "OK");
+            }
         }
 
         private void StartImport(params int[] indices)
@@ -1199,6 +1314,10 @@ namespace NonsensicalKit.Core.Editor
                 Debug.Log($"<color=green>已剔除:</color> {name}");
                 ShowNotification(new GUIContent("已剔除 " + name), 2f);
             }
+            else if (string.IsNullOrEmpty(name))
+            {
+                Debug.LogWarning("已忽略失效的剔除请求。编辑器重编译后 Package Manager 请求不能继续，未改动已安装的包。");
+            }
             else
             {
                 if (string.IsNullOrEmpty(error))
@@ -1207,15 +1326,33 @@ namespace NonsensicalKit.Core.Editor
                 }
 
                 Debug.LogError($"剔除失败 ({name}): {error}");
-                string captured = error;
-                EditorApplication.delayCall += () =>
-                {
-                    EditorUtility.DisplayDialog("剔除失败", captured, "OK");
-                };
+                QueueRemoveFailureDialog(name, error);
             }
 
             RequestDetectRefresh(false);
             Repaint();
+        }
+
+        /// <summary>
+        /// 模态框会堵住 EditorApplication.update，导入轮询只能等用户关掉它。导入进行中只记日志。
+        /// </summary>
+        private static void QueueRemoveFailureDialog(string name, string error)
+        {
+            if (NonsensicalPackageImportSession.IsRunning)
+            {
+                return;
+            }
+
+            string captured = name + "：" + error;
+            EditorApplication.delayCall += () =>
+            {
+                if (NonsensicalPackageImportSession.IsRunning)
+                {
+                    return;
+                }
+
+                EditorUtility.DisplayDialog("剔除失败", captured, "OK");
+            };
         }
 
         private void UnhookRemovePoll()

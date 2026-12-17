@@ -15,7 +15,7 @@
   },
   "description": "仓库货位与货物实例（WarehouseManager、GPU 拾取、库存多重高亮）及参数化货架。依赖 DigitalTwin 的运动部件。",
   "dependencies": {
-    "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask",
+    "com.cysharp.unitask": "2.3.1",
     "com.nonsensicallab.nonsensicalkit.core": "1.0.0",
     "com.nonsensicallab.nonsensicalkit.digitaltwin": "1.0.0"
   },

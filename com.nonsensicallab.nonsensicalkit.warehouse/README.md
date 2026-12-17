@@ -10,7 +10,7 @@
 | --- | --- |
 | `com.nonsensicallab.nonsensicalkit.core` | `1.0.0` |
 | `com.nonsensicallab.nonsensicalkit.digitaltwin` | `1.0.0` |
-| `com.cysharp.unitask` | `https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask` |
+| `com.cysharp.unitask` | `2.3.1`（工程侧用 Git URL 或 OpenUPM 提供） |
 
 ## 目录
 
