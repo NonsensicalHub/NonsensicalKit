@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 11a26aed3eea8524e85cf42558b0d12a
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - m_resizeRect: {instanceID: 0}
+  - m_cursorH: {fileID: 2800000, guid: 4d76ae58a04e1f247a6f24076422953e, type: 3}
+  - m_cursorV: {fileID: 2800000, guid: 2e52127d12d390e49844f9061480dab3, type: 3}
+  - m_cursorDL: {fileID: 2800000, guid: 32a2e39a84e63e246b8a657f13bb9226, type: 3}
+  - m_cursorDR: {fileID: 2800000, guid: 7af0f513ccd2ee34fa54f173221d9725, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
