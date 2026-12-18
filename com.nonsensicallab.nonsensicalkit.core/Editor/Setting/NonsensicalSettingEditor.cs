@@ -7,7 +7,7 @@ namespace NonsensicalKit.Core.Editor.Setting
 {
     public class NonsensicalSettingEditor
     {
-        [MenuItem("Tools/NonsensicalKit/Core/配置/初始化配置文件")]
+        [MenuItem("Tools/NonsensicalKit/Core/配置/初始化配置文件", false, NonsensicalKitMenu.Core.ConfigInit)]
         public static void InitSetting()
         {
             if (Directory.Exists(Application.dataPath + "/Resources") == false)

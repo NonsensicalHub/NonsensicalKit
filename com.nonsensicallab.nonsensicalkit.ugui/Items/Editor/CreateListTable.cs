@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using NonsensicalKit.Core;
 using NonsensicalKit.Tools;
 using UnityEditor;
 using UnityEditor.Callbacks;
@@ -10,7 +11,7 @@ namespace NonsensicalKit.UGUI.Editor.Tools
 {
     public class CreateListTable : EditorWindow
     {
-        [MenuItem("Tools/NonsensicalKit/UGUI/创建列表表格", false, -100)]
+        [MenuItem("Tools/NonsensicalKit/UGUI/创建列表表格", false, NonsensicalKitMenu.Ugui.CreateListTable)]
         public static void ShowWindow()
         {
             var crtPath = AssetDatabase.GetAssetPath(Selection.activeObject);

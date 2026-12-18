@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
+using NonsensicalKit.Core;
 using NonsensicalKit.Core.Service.Setting;
 using NonsensicalKit.Setting;
 using NonsensicalKit.Setting.Json;
@@ -69,7 +70,7 @@ namespace NonsensicalKit.Setting.Editor
         int _ii;
         string _extraInclude = string.Empty;
 
-        [MenuItem("Tools/NonsensicalKit/Core/配置/设置 JSON 编辑器")]
+        [MenuItem("Tools/NonsensicalKit/Core/配置/设置 JSON 编辑器", false, NonsensicalKitMenu.Core.ConfigSettingJson)]
         public static void OpenMenu()
         {
             SettingObject selected = Selection.activeObject as SettingObject;

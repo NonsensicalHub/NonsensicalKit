@@ -9,7 +9,7 @@ namespace NonsensicalKit.Core.Editor.Tools
     public class RenameWindow : EditorWindow
     {
         
-        [MenuItem("Tools/NonsensicalKit/Core/批量修改/修改子物体名称")]
+        [MenuItem("Tools/NonsensicalKit/Core/批量修改/修改子物体名称", false, NonsensicalKitMenu.Core.BatchRename)]
         public static void ShowWindow()
         {
             GetWindow(typeof(RenameWindow));

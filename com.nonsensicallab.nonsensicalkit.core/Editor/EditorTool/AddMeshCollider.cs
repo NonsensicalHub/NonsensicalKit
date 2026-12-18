@@ -6,7 +6,7 @@ namespace NonsensicalKit.Core.Editor.Tools
 {
     public class AddMeshCollider
     {
-        [MenuItem("Tools/NonsensicalKit/Core/批量修改/批量添加 MeshCollider")]
+        [MenuItem("Tools/NonsensicalKit/Core/批量修改/批量添加 MeshCollider", false, NonsensicalKitMenu.Core.BatchMeshCollider)]
         private static void AggregatorEnumChecker()
         {
             var tArray = GetSelectComponent<Transform>();

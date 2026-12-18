@@ -15,7 +15,7 @@ namespace CineShot.Editor
         Vector2 m_Scroll;
         readonly List<ShotAsset> m_PendingShots = new List<ShotAsset>();
 
-        [MenuItem("Tools/NonsensicalKit/CineShot/分镜表 %#&b")]
+        [MenuItem("Tools/NonsensicalKit/CineShot/分镜表 %#&b", false, 601)]
         public static void Open()
         {
             GetWindow<StoryboardWindow>("分镜表");

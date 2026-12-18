@@ -1,4 +1,5 @@
-﻿using UnityEditor;
+﻿using NonsensicalKit.Core;
+using UnityEditor;
 using UnityEngine;
 using NonsensicalKit.Simulation.WarehouseSimulation.Tests;
 
@@ -7,13 +8,13 @@ namespace NonsensicalKit.Simulation.WarehouseSimulation.Editor
     /// <summary>输送 zone 内核与场景 JSON 自测（不依赖 Test Framework 包）。</summary>
     public static class ConveyorGraphRouteSelfTestMenu
     {
-        [MenuItem("Tools/NonsensicalKit/WarehouseSimulation/自测/运行区域内核自测")]
+        [MenuItem("Tools/NonsensicalKit/WarehouseSimulation/自测/运行区域内核自测", false, NonsensicalKitMenu.WarehouseSimulation.TestZoneKernel)]
         public static void RunZoneKernel()
         {
             Show("Zone Kernel", "=== ZoneKernel ===\n" + ConveyorZoneKernelSelfTests.RunAll());
         }
 
-        [MenuItem("Tools/NonsensicalKit/WarehouseSimulation/自测/运行全部仓储仿真自测")]
+        [MenuItem("Tools/NonsensicalKit/WarehouseSimulation/自测/运行全部仓储仿真自测", false, NonsensicalKitMenu.WarehouseSimulation.TestAll)]
         public static void RunAll()
         {
             var report = "=== ZoneKernel ===\n" + ConveyorZoneKernelSelfTests.RunAll()

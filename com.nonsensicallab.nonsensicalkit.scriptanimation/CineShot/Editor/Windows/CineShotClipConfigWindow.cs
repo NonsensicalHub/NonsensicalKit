@@ -20,7 +20,7 @@ namespace CineShot.Editor
             minSize = new Vector2(260f, 180f);
         }
 
-        [MenuItem("Tools/NonsensicalKit/CineShot/镜头配置")]
+        [MenuItem("Tools/NonsensicalKit/CineShot/镜头配置", false, 602)]
         public static void Open()
         {
             var win = GetWindow<CineShotClipConfigWindow>("镜头配置");

@@ -53,7 +53,7 @@ namespace NonsensicalKit.Core.Editor.Tools
             public Scene Scene;
         }
 
-        [MenuItem("Tools/NonsensicalKit/Core/检查/检查空引用")]
+        [MenuItem("Tools/NonsensicalKit/Core/检查/检查空引用", false, NonsensicalKitMenu.Core.CheckMissingReference)]
         public static void Open()
         {
             var window = GetWindow<MissingReferenceCheckerWindow>(false, "空引用检查", true);

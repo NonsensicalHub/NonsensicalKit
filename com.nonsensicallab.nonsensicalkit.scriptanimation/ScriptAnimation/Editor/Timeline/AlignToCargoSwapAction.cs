@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using NonsensicalKit.Core;
 using UnityEditor;
 using UnityEditor.Timeline;
 using UnityEditor.Timeline.Actions;
@@ -27,14 +28,14 @@ namespace NonsensicalKit.ScriptAnimation.Editor
 
     static class CargoSwapAlign
     {
-        [MenuItem("Tools/NonsensicalKit/ScriptAnimation/将选中片段对齐到货物切换", false, 110)]
+        [MenuItem("Tools/NonsensicalKit/ScriptAnimation/将选中片段对齐到货物切换", false, NonsensicalKitMenu.ScriptAnimation.AlignCargoSwap)]
         public static void AlignSelectedMenu()
         {
             if (!Align(TimelineEditor.selectedClips))
                 Debug.LogWarning("[ScriptAnim] 没有可对齐的片段。请选中 Activation 片段；若未同时选中取放 Clip，则对齐到离它们最近的货物切换 Marker。");
         }
 
-        [MenuItem("Tools/NonsensicalKit/ScriptAnimation/将选中片段对齐到货物切换", true, 110)]
+        [MenuItem("Tools/NonsensicalKit/ScriptAnimation/将选中片段对齐到货物切换", true, NonsensicalKitMenu.ScriptAnimation.AlignCargoSwap)]
         public static bool AlignSelectedMenuValidate()
         {
             return TimelineEditor.inspectedAsset != null && CargoSwapAlign.CanAlign(TimelineEditor.selectedClips);

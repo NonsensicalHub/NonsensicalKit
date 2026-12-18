@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using NonsensicalKit.Core;
 using NonsensicalKit.DigitalTwin.Motion;
 using NonsensicalKit.DigitalTwin.Render;
 using UnityEditor;
@@ -176,7 +177,7 @@ public sealed class StationDirectionWindow : EditorWindow
             window.SelectStation(select, syncEditorSelection: true);
     }
 
-    [MenuItem("Tools/NonsensicalKit/DigitalTwin/俯视方向配置", false, 60)]
+    [MenuItem("Tools/NonsensicalKit/DigitalTwin/俯视方向配置", false, NonsensicalKitMenu.DigitalTwin.StationDirection)]
     public static void OpenFromMenu()
     {
         var manager = ResolveManagerFromSelection();

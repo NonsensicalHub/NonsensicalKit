@@ -2,6 +2,7 @@
 
 using UnityEditor;
 using UnityEngine;
+using NonsensicalKit.Core;
 using NonsensicalKit.Simulation.WarehouseSimulation.Config;
 using NonsensicalKit.Simulation.WarehouseSimulation.Core;
 
@@ -11,7 +12,7 @@ namespace NonsensicalKit.Simulation.WarehouseSimulation.Editor
     {
         private const string Root = "Assets/Resources/WarehouseSimulation";
 
-        [MenuItem("Tools/NonsensicalKit/WarehouseSimulation/配置/默认配置包", priority = 0)]
+        [MenuItem("Tools/NonsensicalKit/WarehouseSimulation/配置/默认配置包", false, NonsensicalKitMenu.WarehouseSimulation.ConfigDefault)]
         public static void CreateDefaultPack()
         {
             EnsureFolder(Root);

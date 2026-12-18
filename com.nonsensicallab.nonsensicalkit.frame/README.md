@@ -37,4 +37,3 @@ Package Manager → **NonsensicalKit.Frame** → Samples → **Frame Sample**。
 | 场景 | 路径 |
 | --- | --- |
 | FrameWindowExample | `Samples~/Frame Sample/Scenes/FrameWindowExample.unity` |
-| UIFrame | `Samples~/Frame Sample/Scenes/UIFrame.unity` |

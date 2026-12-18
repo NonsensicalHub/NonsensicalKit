@@ -1,3 +1,4 @@
+using NonsensicalKit.Core;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -17,7 +18,7 @@ namespace NonsensicalKit.Simulation.WarehouseSimulation.Editor
         public const string UxmlPath = PackageUiFolder + "/WarehouseSimPanel.uxml";
         public const string PanelSettingsPath = PackageUiFolder + "/WarehouseSimPanelSettings.asset";
 
-        [MenuItem("Tools/NonsensicalKit/WarehouseSimulation/界面/添加 UI Toolkit 面板")]
+        [MenuItem("Tools/NonsensicalKit/WarehouseSimulation/界面/添加 UI Toolkit 面板", false, NonsensicalKitMenu.WarehouseSimulation.UiAddToolkit)]
         private static void AddPanel()
         {
             var visualTree = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(UxmlPath);

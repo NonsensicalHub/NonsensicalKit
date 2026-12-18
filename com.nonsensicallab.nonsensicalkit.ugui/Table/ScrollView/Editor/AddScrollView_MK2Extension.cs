@@ -1,3 +1,4 @@
+using NonsensicalKit.Core;
 using NonsensicalKit.UGUI.Table;
 using UnityEditor;
 using UnityEngine;
@@ -14,7 +15,7 @@ namespace NonsensicalKit.UGUI.Editor.Table
         private readonly static Color _defaultSelectableColor = new Color(1f, 1f, 1f, 1f);
         private readonly static Vector2 _thinElementSize = new Vector2(160f, 20f);
 
-        [MenuItem("Tools/NonsensicalKit/UGUI/滚动视图 MK2 (ScrollView_MK2)", false, 90)]
+        [MenuItem("Tools/NonsensicalKit/UGUI/滚动视图 MK2 (ScrollView_MK2)", false, NonsensicalKitMenu.Ugui.ScrollViewMk2)]
         public static void AddScrollView(MenuCommand menuCommand)
         {
             InternalAddScrollView<ScrollView_MK2>(menuCommand);

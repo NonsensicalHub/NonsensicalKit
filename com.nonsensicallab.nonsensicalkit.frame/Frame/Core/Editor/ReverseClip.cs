@@ -1,4 +1,5 @@
 // Editor脚本：反转AnimationClip关键帧
+using NonsensicalKit.Core;
 using UnityEditor;
 using UnityEngine;
 
@@ -6,7 +7,7 @@ namespace Frame.Core.Editor
 {
 public class ReverseClip : EditorWindow
 {
-    [MenuItem("Tools/NonsensicalKit/Frame/编辑/反转选中片段")]
+    [MenuItem("Tools/NonsensicalKit/Frame/编辑/反转选中片段", false, NonsensicalKitMenu.Frame.EditReverseClip)]
     static void Reverse()
     {
         var clip = Selection.activeObject as AnimationClip;

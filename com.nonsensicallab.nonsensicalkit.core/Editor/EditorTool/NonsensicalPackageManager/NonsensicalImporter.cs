@@ -70,7 +70,7 @@ namespace NonsensicalKit.Core.Editor
 
         #region Menu Item and Initialization
 
-        [MenuItem("Tools/NonsensicalKit/Core/项目/包管理器", false, 30)]
+        [MenuItem("Tools/NonsensicalKit/Core/项目/包管理器", false, NonsensicalKitMenu.Core.ProjectPackageManager)]
         public static void ShowWindowManual()
         {
             var window = GetWindow<NonsensicalImporter>(false, WindowTitle, true);

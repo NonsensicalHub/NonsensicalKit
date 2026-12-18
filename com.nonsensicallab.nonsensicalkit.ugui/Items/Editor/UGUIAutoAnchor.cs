@@ -1,3 +1,4 @@
+using NonsensicalKit.Core;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,7 +10,7 @@ namespace NonsensicalKit.UGUI.Editor.Tools
     /// </summary>
     public class UGUIAutoAnchor : EditorWindow
     {
-        [MenuItem("Tools/NonsensicalKit/UGUI/自动自适应锚点")]
+        [MenuItem("Tools/NonsensicalKit/UGUI/自动自适应锚点", false, NonsensicalKitMenu.Ugui.AutoAnchor)]
         private static void AddComponentToCrtTargetWithChildren()
         {
             if (Selection.gameObjects.Length == 0)

@@ -9,7 +9,7 @@ namespace NonsensicalKit.Core.Editor.Service.Config
 {
     public class CreateConfigObject : EndNameEditAction
     {
-        [MenuItem("Tools/NonsensicalKit/Core/配置/创建配置对象", false, -100)]
+        [MenuItem("Tools/NonsensicalKit/Core/配置/创建配置对象", false, NonsensicalKitMenu.Core.ConfigCreateObject)]
         private static void ShowWindow()
         {
             Create();

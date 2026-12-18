@@ -15,7 +15,7 @@ namespace CineShot.Editor
         string m_SelectedId;
         double m_LastQueryTime;
 
-        [MenuItem("Tools/NonsensicalKit/CineShot/镜头库 %#&l")]
+        [MenuItem("Tools/NonsensicalKit/CineShot/镜头库 %#&l", false, 600)]
         public static void Open()
         {
             GetWindow<ShotLibraryWindow>("镜头库");

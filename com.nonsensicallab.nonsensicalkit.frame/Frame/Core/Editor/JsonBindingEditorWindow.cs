@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+using NonsensicalKit.Core;
 using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -43,7 +44,7 @@ public class JsonBindingEditorWindow : EditorWindow
     private const string PREF_OUTPUT_DIR = "JsonBindingEditor.OutputDir";
     private const string PREF_OUTPUT_NAME = "JsonBindingEditor.OutputName";
 
-    [MenuItem("Tools/NonsensicalKit/Frame/编辑/JSON 绑定编辑器")]
+    [MenuItem("Tools/NonsensicalKit/Frame/编辑/JSON 绑定编辑器", false, NonsensicalKitMenu.Frame.EditJsonBinding)]
     public static void Open()
     {
         var w = GetWindow<JsonBindingEditorWindow>("JSON Binding Editor");

@@ -1,3 +1,4 @@
+using NonsensicalKit.Core;
 using UnityEditor;
 using UnityEditor.Timeline;
 using UnityEngine;
@@ -8,7 +9,7 @@ namespace NonsensicalKit.ScriptAnimation.Editor
     /// <summary>Timeline 窗口当前资源一键刷新所有 ScriptAnim 轨时长。</summary>
     public static class ClipDurationSyncMenu
     {
-        [MenuItem("Tools/NonsensicalKit/ScriptAnimation/刷新全部 ScriptAnim 轨时长", false, 100)]
+        [MenuItem("Tools/NonsensicalKit/ScriptAnimation/刷新全部 ScriptAnim 轨时长", false, NonsensicalKitMenu.ScriptAnimation.ClipDurationSync)]
         public static void RefreshInspectedTimeline()
         {
             TimelineAsset asset = TimelineEditor.inspectedAsset;
@@ -36,7 +37,7 @@ namespace NonsensicalKit.ScriptAnimation.Editor
                     asset);
         }
 
-        [MenuItem("Tools/NonsensicalKit/ScriptAnimation/刷新全部 ScriptAnim 轨时长", true, 100)]
+        [MenuItem("Tools/NonsensicalKit/ScriptAnimation/刷新全部 ScriptAnim 轨时长", true, NonsensicalKitMenu.ScriptAnimation.ClipDurationSync)]
         public static bool RefreshInspectedTimelineValidate()
         {
             return TimelineEditor.inspectedAsset != null;

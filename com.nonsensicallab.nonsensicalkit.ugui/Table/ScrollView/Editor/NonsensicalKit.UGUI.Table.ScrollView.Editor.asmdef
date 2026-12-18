@@ -2,7 +2,8 @@
     "name": "NonsensicalKit.UGUI.Table.ScrollView.Editor",
     "rootNamespace": "NonsensicalKit.UGUI.Editor.Table",
     "references": [
-        "NonsensicalKit.UGUI.Table"
+        "NonsensicalKit.UGUI.Table",
+        "NonsensicalKit.Core.Runtime"
     ],
     "includePlatforms": [
         "Editor"

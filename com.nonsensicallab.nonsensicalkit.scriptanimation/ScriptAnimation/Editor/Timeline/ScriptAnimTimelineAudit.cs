@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
+using NonsensicalKit.Core;
 using UnityEditor;
 using UnityEditor.Timeline;
 using UnityEngine;
@@ -35,7 +36,7 @@ namespace NonsensicalKit.ScriptAnimation.Editor
         public const float DurationMismatchSeconds = 0.02f;
         const int MaxLoggedIssues = 40;
 
-        [MenuItem("Tools/NonsensicalKit/ScriptAnimation/检查当前 Timeline", false, 101)]
+        [MenuItem("Tools/NonsensicalKit/ScriptAnimation/检查当前 Timeline", false, NonsensicalKitMenu.ScriptAnimation.TimelineAudit)]
         public static void CheckInspectedTimeline()
         {
             TimelineAsset asset = TimelineEditor.inspectedAsset;
@@ -51,7 +52,7 @@ namespace NonsensicalKit.ScriptAnimation.Editor
             Log(asset, director);
         }
 
-        [MenuItem("Tools/NonsensicalKit/ScriptAnimation/检查当前 Timeline", true, 101)]
+        [MenuItem("Tools/NonsensicalKit/ScriptAnimation/检查当前 Timeline", true, NonsensicalKitMenu.ScriptAnimation.TimelineAudit)]
         public static bool CheckInspectedTimelineValidate()
         {
             return TimelineEditor.inspectedAsset != null;

@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
+using NonsensicalKit.Core;
 using UnityEditor;
 using UnityEngine;
 
@@ -209,7 +210,7 @@ public class ProjectMemoWindow : EditorWindow
     private const float REFRESH_COOLDOWN = 1f; // 刷新冷却时间（秒）
 
 
-    [MenuItem("Tools/NonsensicalKit/Core/项目/项目备忘录")]
+    [MenuItem("Tools/NonsensicalKit/Core/项目/项目备忘录", false, NonsensicalKitMenu.Core.ProjectMemo)]
     public static void ShowWindow()
     {
         GetWindow<ProjectMemoWindow>("项目备忘录");

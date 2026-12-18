@@ -1,3 +1,4 @@
+using NonsensicalKit.Core;
 using NonsensicalKit.DigitalTwin.Motion;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -40,7 +41,7 @@ namespace NonsensicalKit.DigitalTwin.Editor.MechanicalDrive
 
         #region Private Method
 
-        [MenuItem("Tools/NonsensicalKit/DigitalTwin/锚点编辑器")]
+        [MenuItem("Tools/NonsensicalKit/DigitalTwin/锚点编辑器", false, NonsensicalKitMenu.DigitalTwin.AnchorEditor)]
         private static void ShowEditor()
         {
             TargetChain = GetChainFromSelection();

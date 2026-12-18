@@ -16,6 +16,7 @@ using Newtonsoft.Json.Linq;
 using UnityEditor;
 using UnityEngine;
 using Frame.Core.Config;
+using NonsensicalKit.Core;
 using Frame.Core.Mqtt;
 
 /// <summary>
@@ -92,7 +93,7 @@ public class MqttTestClientWindow : EditorWindow
         Failed
     }
 
-    [MenuItem("Tools/NonsensicalKit/Frame/编辑/MQTT 测试客户端")]
+    [MenuItem("Tools/NonsensicalKit/Frame/编辑/MQTT 测试客户端", false, NonsensicalKitMenu.Frame.EditMqtt)]
     public static void Open()
     {
         var window = GetWindow<MqttTestClientWindow>("MQTT 测试客户端");

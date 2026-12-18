@@ -9,7 +9,7 @@ namespace NonsensicalKit.Core.Updater.Editor
 {
     public class UpdaterEditor : EditorWindow
     {
-        [MenuItem("Tools/NonsensicalKit/Core/项目/更新器")]
+        [MenuItem("Tools/NonsensicalKit/Core/项目/更新器", false, NonsensicalKitMenu.Core.ProjectUpdater)]
         private static void ShowWindow()
         {
             GetWindow(typeof(UpdaterEditor));

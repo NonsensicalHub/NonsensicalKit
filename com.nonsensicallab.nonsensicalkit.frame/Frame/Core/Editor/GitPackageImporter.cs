@@ -1,3 +1,4 @@
+using NonsensicalKit.Core;
 using UnityEditor;
 using UnityEditor.PackageManager;
 using UnityEditor.PackageManager.Requests;
@@ -24,7 +25,7 @@ public class GitPackageImporter : EditorWindow
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), 
                      "Unity", "GitPackageImporter", "packages.json");
 
-    [MenuItem("Tools/NonsensicalKit/Frame/资源/Git 包导入")]
+    [MenuItem("Tools/NonsensicalKit/Frame/资源/Git 包导入", false, NonsensicalKitMenu.Frame.ResourceGitImport)]
     public static void ShowWindow()
     {
         GetWindow<GitPackageImporter>("Git Package Importer");

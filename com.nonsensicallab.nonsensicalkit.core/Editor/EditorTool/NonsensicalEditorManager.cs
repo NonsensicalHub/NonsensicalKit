@@ -54,7 +54,7 @@ namespace NonsensicalKit.Core.Editor.Tools
         /// 检测Resources文件夹内是否存在同名文件（无视后缀名）
         /// </summary>
         /// <returns></returns>
-        [MenuItem("Tools/NonsensicalKit/Core/检查/检测资源重名")]
+        [MenuItem("Tools/NonsensicalKit/Core/检查/检测资源重名", false, NonsensicalKitMenu.Core.CheckDuplicateName)]
         private static void CheckResourceDuplicateName()
         {
             List<string> duplicateNameInfo = new List<string>();
@@ -100,14 +100,14 @@ namespace NonsensicalKit.Core.Editor.Tools
             }
         }
 
-        [MenuItem("Tools/NonsensicalKit/Core/项目/刷新项目文件")]
+        [MenuItem("Tools/NonsensicalKit/Core/项目/刷新项目文件", false, NonsensicalKitMenu.Core.ProjectRefresh)]
         private static void RefeshAsset()
         {
             AssetDatabase.Refresh();
             Debug.Log("刷新完成");
         }
 
-        [MenuItem("Tools/NonsensicalKit/Core/项目/开启持久存储文件夹")]
+        [MenuItem("Tools/NonsensicalKit/Core/项目/开启持久存储文件夹", false, NonsensicalKitMenu.Core.ProjectPersistentData)]
         private static void OpenPersistentDataPath()
         {
             string path = Application.persistentDataPath;
@@ -117,7 +117,7 @@ namespace NonsensicalKit.Core.Editor.Tools
         /// <summary>
         /// 根据名称排序场景内对象
         /// </summary>
-        [MenuItem("Tools/NonsensicalKit/Core/编辑/根据名称排序")]
+        [MenuItem("Tools/NonsensicalKit/Core/编辑/根据名称排序", false, NonsensicalKitMenu.Core.EditNameSort)]
         private static void NameSort()
         {
             if (SelectTransform==null)
@@ -165,7 +165,7 @@ namespace NonsensicalKit.Core.Editor.Tools
             Debug.Log("排序完成");
         }
 
-        [MenuItem("Tools/NonsensicalKit/Core/检查/检测聚合器枚举值重复")]
+        [MenuItem("Tools/NonsensicalKit/Core/检查/检测聚合器枚举值重复", false, NonsensicalKitMenu.Core.CheckAggregatorEnum)]
         private static void AggregatorEnumChecker()
         {
             Debug.Log("开始检测枚举值重复");
@@ -194,7 +194,7 @@ namespace NonsensicalKit.Core.Editor.Tools
         }
 
 
-        [MenuItem("Tools/NonsensicalKit/Core/检查/查找场景中的丢失脚本")]
+        [MenuItem("Tools/NonsensicalKit/Core/检查/查找场景中的丢失脚本", false, NonsensicalKitMenu.Core.CheckLostScripts)]
         private static void FindLost()
         {
             //Get the current scene and all top-level GameObjects in the scene hierarchy

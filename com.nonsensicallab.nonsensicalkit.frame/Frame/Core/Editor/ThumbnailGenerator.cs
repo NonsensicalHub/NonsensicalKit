@@ -31,7 +31,7 @@ public class ThumbnailGenerator : EditorWindow
     ConfigurableCamera _camera;
 
     // 窗口菜单项
-    [MenuItem("Tools/NonsensicalKit/Frame/资源/缩略图生成器")]
+    [MenuItem("Tools/NonsensicalKit/Frame/资源/缩略图生成器", false, NonsensicalKitMenu.Frame.ResourceThumbnail)]
     public static void ShowWindow()
     {
         GetWindow<ThumbnailGenerator>("缩略图生成器");

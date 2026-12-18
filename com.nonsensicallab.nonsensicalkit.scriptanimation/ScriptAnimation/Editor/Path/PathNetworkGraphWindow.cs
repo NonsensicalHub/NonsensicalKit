@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using NonsensicalKit.Core;
 using UnityEditor;
 using UnityEngine;
 
@@ -93,7 +94,7 @@ namespace NonsensicalKit.ScriptAnimation.Editor
         private Vector2 _dragCurrentLocal;
         private bool _dragMoved;
 
-        [MenuItem("Tools/NonsensicalKit/ScriptAnimation/打开路网图", false, 50)]
+        [MenuItem("Tools/NonsensicalKit/ScriptAnimation/打开路网图", false, NonsensicalKitMenu.ScriptAnimation.PathNetworkGraph)]
         public static void Open()
         {
             var window = GetWindow<PathNetworkGraphWindow>("路网图");

@@ -9,7 +9,7 @@ namespace CineShot.Editor
 {
     public sealed class CineCapabilityWindow : EditorWindow
     {
-        [MenuItem("Tools/NonsensicalKit/CineShot/兼容性与能力报告")]
+        [MenuItem("Tools/NonsensicalKit/CineShot/兼容性与能力报告", false, 604)]
         public static void Open()
         {
             GetWindow<CineCapabilityWindow>("能力报告");
@@ -72,7 +72,7 @@ namespace CineShot.Editor
 
     public static class CineMenus
     {
-        [MenuItem("Tools/NonsensicalKit/CineShot/复制为变体 %#&d")]
+        [MenuItem("Tools/NonsensicalKit/CineShot/复制为变体 %#&d", false, 603)]
         public static void DuplicateVariant()
         {
             var shot = Selection.activeObject as ShotAsset;

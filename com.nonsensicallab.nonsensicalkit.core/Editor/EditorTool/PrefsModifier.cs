@@ -5,7 +5,7 @@ namespace NonsensicalKit.Core.Editor.Tools
 {
     public class PrefsModifier : EditorWindow
     {
-        [MenuItem("Tools/NonsensicalKit/Core/配置/偏好设置修改器")]
+        [MenuItem("Tools/NonsensicalKit/Core/配置/偏好设置修改器", false, NonsensicalKitMenu.Core.ConfigPrefs)]
         private static void ShowWindow()
         {
             GetWindow(typeof(PrefsModifier));

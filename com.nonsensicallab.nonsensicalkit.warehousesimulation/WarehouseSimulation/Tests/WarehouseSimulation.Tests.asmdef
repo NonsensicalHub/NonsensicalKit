@@ -3,7 +3,8 @@
     "rootNamespace": "NonsensicalKit.Simulation.WarehouseSimulation.Tests",
     "references": [
         "WarehouseSimulation",
-        "WarehouseSimulation.Runtime"
+        "WarehouseSimulation.Runtime",
+        "NonsensicalKit.Core.Runtime"
     ],
     "includePlatforms": [
         "Editor"

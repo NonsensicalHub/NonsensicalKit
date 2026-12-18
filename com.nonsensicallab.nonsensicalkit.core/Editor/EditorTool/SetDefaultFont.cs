@@ -19,7 +19,7 @@ namespace NonsensicalKit.Core.Editor.Tools
             EditorApplication.hierarchyChanged += ChangeDefaultFont;
         }
 
-        [MenuItem("Tools/NonsensicalKit/Core/配置/设置默认字体")]
+        [MenuItem("Tools/NonsensicalKit/Core/配置/设置默认字体", false, NonsensicalKitMenu.Core.ConfigDefaultFont)]
         public static void OpenWindow()
         {
             _window = GetWindow(typeof(SetDefaultFont));

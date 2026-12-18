@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using NonsensicalKit.Core;
 using UnityEditor;
 using UnityEditor.Build;
 using UnityEngine;
@@ -20,7 +21,7 @@ namespace Frame.Core.Editor
             EditorApplication.delayCall += Sync;
         }
 
-        [MenuItem("Tools/NonsensicalKit/Frame/资源/同步 LibVLC 宏", false, 50)]
+        [MenuItem("Tools/NonsensicalKit/Frame/资源/同步 LibVLC 宏", false, NonsensicalKitMenu.Frame.ResourceLibVlc)]
         private static void SyncMenu()
         {
             Sync();

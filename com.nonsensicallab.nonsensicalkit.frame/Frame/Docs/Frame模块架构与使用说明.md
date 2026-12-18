@@ -29,7 +29,7 @@ Frame/
 Samples~/Frame Sample/
 ├─ Adapters/HighlightPlus/        注入 HighlightHandler Func
 ├─ Editor/
-├─ Scenes/                        FrameWindowExample、UIFrame
+├─ Scenes/                        FrameWindowExample
 ├─ ThirdParty/                    只剩说明，不附带 XCharts / ZCalendar
 ├─ Tools/
 ├─ Video/

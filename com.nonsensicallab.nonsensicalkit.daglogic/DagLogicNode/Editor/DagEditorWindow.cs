@@ -19,10 +19,10 @@ namespace NonsensicalKit.Core.DagLogicNode.Editor
             return true;
         }
 
-        [MenuItem("Tools/NonsensicalKit/Core/编辑/打开 DAG 编辑器", true)]
+        [MenuItem("Tools/NonsensicalKit/Core/编辑/打开 DAG 编辑器", true, NonsensicalKitMenu.Core.EditDag)]
         private static bool OpenDAGEditorValidate() => Selection.activeObject is DagGraphConfig;
 
-        [MenuItem("Tools/NonsensicalKit/Core/编辑/打开 DAG 编辑器")]
+        [MenuItem("Tools/NonsensicalKit/Core/编辑/打开 DAG 编辑器", false, NonsensicalKitMenu.Core.EditDag)]
         private static void OpenDAGEditor()
         {
             var selected = Selection.activeObject as DagGraphConfig;

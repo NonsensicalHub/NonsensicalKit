@@ -3,7 +3,8 @@
     "rootNamespace": "NonsensicalKit.UGUI.Editor.Table",
     "references": [
         "NonsensicalKit.UGUI.Table",
-        "NonsensicalKit.UGUI.Items"
+        "NonsensicalKit.UGUI.Items",
+        "NonsensicalKit.Core.Runtime"
     ],
     "includePlatforms": [
         "Editor"

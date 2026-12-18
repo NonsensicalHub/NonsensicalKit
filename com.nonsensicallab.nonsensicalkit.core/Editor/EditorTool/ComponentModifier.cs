@@ -10,7 +10,7 @@ namespace NonsensicalKit.Core.Editor.Tools
     /// </summary>
     public class ComponentModifier : EditorWindow
     {
-        [MenuItem("Tools/NonsensicalKit/Core/批量修改/组件内容修改器")]
+        [MenuItem("Tools/NonsensicalKit/Core/批量修改/组件内容修改器", false, NonsensicalKitMenu.Core.BatchComponent)]
         public static void ShowWindow()
         {
             GetWindow(typeof(ComponentModifier));

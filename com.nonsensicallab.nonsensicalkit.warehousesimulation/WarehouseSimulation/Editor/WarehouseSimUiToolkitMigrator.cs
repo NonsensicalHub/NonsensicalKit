@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Reflection;
+using NonsensicalKit.Core;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -33,7 +34,7 @@ public static class WarehouseSimUiToolkitMigrator
         EditorApplication.delayCall += () => ScheduleMigrate(0);
     }
 
-    [MenuItem("Tools/NonsensicalKit/WarehouseSimulation/界面/切换为 UI Toolkit")]
+    [MenuItem("Tools/NonsensicalKit/WarehouseSimulation/界面/切换为 UI Toolkit", false, NonsensicalKitMenu.WarehouseSimulation.UiSwitchToolkit)]
     private static void MigrateFromMenu()
     {
         if (!TryMigrate(logWhenSkipped: true))

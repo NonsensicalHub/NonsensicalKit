@@ -2,6 +2,7 @@
 
 using System.IO;
 using System.Text;
+using NonsensicalKit.Core;
 using UnityEditor;
 using UnityEngine;
 using NonsensicalKit.Simulation.WarehouseSimulation.Config;
@@ -13,10 +14,10 @@ namespace NonsensicalKit.Simulation.WarehouseSimulation.Editor
     /// <summary>Scenario 资产 ↔ JSON 导入导出。</summary>
     public static class WarehouseSimScenarioJsonMenu
     {
-        [MenuItem("Tools/NonsensicalKit/WarehouseSimulation/场景/导出场景为 JSON", true)]
+        [MenuItem("Tools/NonsensicalKit/WarehouseSimulation/场景/导出场景为 JSON", true, NonsensicalKitMenu.WarehouseSimulation.SceneExportJson)]
         private static bool ValidateExport() => Selection.activeObject is WarehouseSimScenario;
 
-        [MenuItem("Tools/NonsensicalKit/WarehouseSimulation/场景/导出场景为 JSON")]
+        [MenuItem("Tools/NonsensicalKit/WarehouseSimulation/场景/导出场景为 JSON", false, NonsensicalKitMenu.WarehouseSimulation.SceneExportJson)]
         public static void ExportSelected()
         {
             var scenario = Selection.activeObject as WarehouseSimScenario;
@@ -53,10 +54,10 @@ namespace NonsensicalKit.Simulation.WarehouseSimulation.Editor
             Debug.Log($"[WarehouseSimulation] 已导出 Scenario JSON：{savePath}");
         }
 
-        [MenuItem("Tools/NonsensicalKit/WarehouseSimulation/场景/从 JSON 导入到场景", true)]
+        [MenuItem("Tools/NonsensicalKit/WarehouseSimulation/场景/从 JSON 导入到场景", true, NonsensicalKitMenu.WarehouseSimulation.SceneImportJson)]
         private static bool ValidateImport() => Selection.activeObject is WarehouseSimScenario;
 
-        [MenuItem("Tools/NonsensicalKit/WarehouseSimulation/场景/从 JSON 导入到场景")]
+        [MenuItem("Tools/NonsensicalKit/WarehouseSimulation/场景/从 JSON 导入到场景", false, NonsensicalKitMenu.WarehouseSimulation.SceneImportJson)]
         public static void ImportIntoSelected()
         {
             var scenario = Selection.activeObject as WarehouseSimScenario;
@@ -86,7 +87,7 @@ namespace NonsensicalKit.Simulation.WarehouseSimulation.Editor
             }
         }
 
-        [MenuItem("Tools/NonsensicalKit/WarehouseSimulation/场景/从 JSON 创建场景…", priority = 21)]
+        [MenuItem("Tools/NonsensicalKit/WarehouseSimulation/场景/从 JSON 创建场景…", false, NonsensicalKitMenu.WarehouseSimulation.SceneCreateFromJson)]
         public static void CreateScenarioFromJson()
         {
             var openPath = EditorUtility.OpenFilePanel("选择任务配置 JSON", Application.persistentDataPath, "json");
@@ -127,7 +128,7 @@ namespace NonsensicalKit.Simulation.WarehouseSimulation.Editor
             }
         }
 
-        [MenuItem("Tools/NonsensicalKit/WarehouseSimulation/自测/运行场景 JSON 自测")]
+        [MenuItem("Tools/NonsensicalKit/WarehouseSimulation/自测/运行场景 JSON 自测", false, NonsensicalKitMenu.WarehouseSimulation.TestScenarioJson)]
         public static void RunJsonSelfTests()
         {
             var report = WarehouseSimScenarioJsonSelfTests.RunAll();

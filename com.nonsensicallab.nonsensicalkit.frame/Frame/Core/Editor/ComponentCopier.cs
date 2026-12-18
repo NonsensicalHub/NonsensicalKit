@@ -1,3 +1,4 @@
+using NonsensicalKit.Core;
 using UnityEngine;
 using UnityEditor;
 
@@ -8,7 +9,7 @@ public class ComponentCopier : EditorWindow
     private GameObject sourceObject;
     private GameObject targetObject;
 
-    [MenuItem("Tools/NonsensicalKit/Frame/编辑/组件复制")]
+    [MenuItem("Tools/NonsensicalKit/Frame/编辑/组件复制", false, NonsensicalKitMenu.Frame.EditComponentCopier)]
     public static void ShowWindow()
     {
         GetWindow<ComponentCopier>("Component Copier");

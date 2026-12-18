@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using NonsensicalKit.Core;
 using TMPro;
 using UnityEditor;
 using UnityEngine;
@@ -13,7 +14,7 @@ namespace NonsensicalKit.UGUI.Editor.Tools
     /// </summary>
     public class PrefabFontModifier : EditorWindow
     {
-        [MenuItem("Tools/NonsensicalKit/UGUI/预制体字体修改")]
+        [MenuItem("Tools/NonsensicalKit/UGUI/预制体字体修改", false, NonsensicalKitMenu.Ugui.PrefabFont)]
         public static void ShowWindow()
         {
             GetWindow(typeof(PrefabFontModifier));

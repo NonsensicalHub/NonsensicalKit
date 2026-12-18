@@ -1,6 +1,7 @@
 #if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
+using NonsensicalKit.Core;
 using UnityEditor;
 using UnityEngine;
 using NonsensicalKit.Simulation.WarehouseSimulation.Config;
@@ -167,7 +168,7 @@ namespace NonsensicalKit.Simulation.WarehouseSimulation.Editor
         private Vector2 _moveOriginLocal;
         private bool _moveUndoRecorded;
 
-        [MenuItem("Tools/NonsensicalKit/WarehouseSimulation/配置/输送地图编辑器")]
+        [MenuItem("Tools/NonsensicalKit/WarehouseSimulation/配置/输送地图编辑器", false, NonsensicalKitMenu.WarehouseSimulation.ConfigConveyorMap)]
         public static void OpenFromMenu()
         {
             Open(Selection.activeObject as WarehouseConveyorMap);

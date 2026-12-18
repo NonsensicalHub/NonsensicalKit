@@ -13,7 +13,7 @@ namespace NonsensicalKit.Core.Editor.Tools
         private string _search = string.Empty;
         private GUIStyle _textStyle;
 
-        [MenuItem("Tools/NonsensicalKit/Core/编辑/GUI 样式查看器", false, 10)]
+        [MenuItem("Tools/NonsensicalKit/Core/编辑/GUI 样式查看器", false, NonsensicalKitMenu.Core.EditGuiStyle)]
         private static void OpenStyleViewer()
         {
             GetWindow<GUIStyleViewer>(false, "内置GUIStyle");

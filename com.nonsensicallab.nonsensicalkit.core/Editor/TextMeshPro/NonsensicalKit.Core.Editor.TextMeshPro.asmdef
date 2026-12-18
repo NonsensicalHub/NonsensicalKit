@@ -2,7 +2,8 @@
     "name": "NonsensicalKit.Core.Editor.TextMeshPro",
     "rootNamespace": "NonsensicalKit.Core.Editor.Tools",
     "references": [
-        "Unity.TextMeshPro"
+        "Unity.TextMeshPro",
+        "NonsensicalKit.Core.Runtime"
     ],
     "includePlatforms": [
         "Editor"

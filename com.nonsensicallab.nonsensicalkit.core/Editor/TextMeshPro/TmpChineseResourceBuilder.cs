@@ -58,7 +58,7 @@ namespace NonsensicalKit.Core.Editor.Tools
             public string sourceFontPath;
         }
 
-        [MenuItem("Tools/NonsensicalKit/Core/配置/TMP 中文配置重建")]
+        [MenuItem("Tools/NonsensicalKit/Core/配置/TMP 中文配置重建", false, NonsensicalKitMenu.Core.ConfigTmpChinese)]
         public static void Open()
         {
             var window = GetWindow<TmpChineseResourceBuilder>("TMP 中文配置");

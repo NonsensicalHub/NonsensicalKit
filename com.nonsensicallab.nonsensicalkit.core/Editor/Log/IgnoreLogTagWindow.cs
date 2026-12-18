@@ -10,7 +10,7 @@ namespace NonsensicalKit.Core.Log.Editor
 {
     public class IgnoreLogTagWindow : EditorWindow
     {
-        [MenuItem("Tools/NonsensicalKit/Core/检查/日志过滤")]
+        [MenuItem("Tools/NonsensicalKit/Core/检查/日志过滤", false, NonsensicalKitMenu.Core.CheckLogFilter)]
         public static void ShowWindow()
         {
             GetWindow(typeof(IgnoreLogTagWindow));

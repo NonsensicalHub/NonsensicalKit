@@ -1,3 +1,4 @@
+using NonsensicalKit.Core;
 using NonsensicalKit.UGUI.Table;
 using UnityEditor;
 using UnityEngine;
@@ -11,7 +12,7 @@ namespace NonsensicalKit.UGUI.Editor.Table
         private const string MASK_PATH = "UI/Skin/UIMask.psd";
         private static Color _panelColor = new Color(1f, 1f, 1f, 0.392f);
 
-        [MenuItem("Tools/NonsensicalKit/UGUI/滚动视图扩展 (ScrollViewEx)", false, 90)]
+        [MenuItem("Tools/NonsensicalKit/UGUI/滚动视图扩展 (ScrollViewEx)", false, NonsensicalKitMenu.Ugui.ScrollViewEx)]
         public static void AddScrollView(MenuCommand menuCommand)
         {
             InternalAddScrollViewEx(menuCommand);

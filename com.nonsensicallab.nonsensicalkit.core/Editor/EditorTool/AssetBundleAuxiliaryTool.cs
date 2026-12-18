@@ -11,7 +11,7 @@ namespace NonsensicalKit.Core.Editor.Tools
     /// </summary>
     public class AssetBundleAuxiliaryTool : EditorWindow
     {
-        [MenuItem("Tools/NonsensicalKit/Core/项目/AssetBundle 辅助工具")]
+        [MenuItem("Tools/NonsensicalKit/Core/项目/AssetBundle 辅助工具", false, NonsensicalKitMenu.Core.ProjectAssetBundle)]
         private static void ShowWindow()
         {
             GetWindow(typeof(AssetBundleAuxiliaryTool));
