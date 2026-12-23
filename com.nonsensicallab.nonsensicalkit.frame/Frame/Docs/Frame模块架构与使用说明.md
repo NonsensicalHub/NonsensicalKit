@@ -8,7 +8,7 @@
 
 ## 1. 目录总览（Frame 本体 + Frame Sample 示例）
 
-- **`Frame/`**：框架本体，位于 `com.nonsensicallab.nonsensicalkit.frame`。仓储业务件在 `com.nonsensicallab.nonsensicalkit.frame.wms`（`WMS/`，含 ZCalendar、ColorPicker）。海康 AGV 与设备状态不在这些包里，也不在示例里，导入包不会带上。
+- **`Frame/`**：框架本体，位于 `com.nonsensicallab.nonsensicalkit.frame`。仓储业务件在 `com.nonsensicallab.nonsensicalkit.frame.wms`（`WMS/`，含 ZCalendar、ColorPicker）。海康 AGV 在可选包 `frame.hikvision`，导入 `frame` / `frame.wms` 不会带上。
 - **`Samples~/Frame Sample`**：本包示例（目录名中间有空格）。Package Manager 导入后出现在 `Assets/Samples/...`。WmsDemo 在 `frame.wms` 的 `Samples~/WmsDemo`。
 - 本包程序集包括 `Frame.Core`，以及可选的 `Frame.Core.Mqtt`、`Frame.Core.VLC`、`Frame.Core.WebGL`、`Frame.Cinemachine`。`Frame.BizKit.WMS` 在 `frame.wms` 包。
 
@@ -45,9 +45,9 @@ com.nonsensicallab.nonsensicalkit.frame.wms/
 宿主项目自行放置 `Assets/Resources/Services/` 下的 DigitalTwinUIManager、MQTTManager 等（项目配置，非 Frame 自带）。
 ### 1.1 本轮已知债务（刻意未拆）
 
-- VLC 在 `Frame.Core.VLC`（Override References + `LibVLCSharp.dll`，无插件时不编译）。高亮适配器在 `Samples~/Frame Sample/Adapters/HighlightPlus/`。海康对接不在包和示例里。
+- VLC 在 `Frame.Core.VLC`（Override References + `LibVLCSharp.dll`，无插件时不编译）。高亮适配器在 `Samples~/Frame Sample/Adapters/HighlightPlus/`。海康对接在可选包 `frame.hikvision`。
 - **生产密钥勿打进包默认资产**（Authorization / MQTT 密码请本地覆写）。
-- Twin HTTP 路径在 `frame.wms` 的 `WmsUrls`，不在 `URLS`。海康客户端不在包和示例里。
+- Twin HTTP 路径在 `frame.wms` 的 `WmsUrls`，不在 `URLS`。海康 RCS 路径在 `frame.hikvision` 的 `HikvisionUrls`。
 - `BindingSliderInputField` JSON 优先 `signal` / `max`，仍兼容旧键「货架切片数量」。
 - Cinemachine 2/3 用 versionDefines，不要用 Unity 版本号判断。
 - **已消除 Core → BizKit 类型依赖**：`BindingSearchTool` 在 BizKit.ZCalendar；`URLBaseConfig.SnCodeUpdater` / `TopicPropertyDrawer.ResolveDeviceSnCodes` 由 BizKit Editor 注册。
@@ -207,7 +207,7 @@ public abstract class BindingToken : MonoBehaviour
 - **宿主 `Resources/Services/`**（不在 Frame 包内）：项目自行放置 `DigitalTwinUIManager`、`MQTTManager` 等，与 `[ServicePrefab("Services/...")]` 约定一致；**不要**指望 Frame 目录自带这些预制体。
 - **注视相机**：在场景 `FocusPointManager` 上配置 `m_focusCameraPrefab`（或指定场景内 `m_camera`）。示例预制体在 `frame.wms` 的 `Samples~/WmsDemo/Resources/注视相机.prefab`。
 - **`frame.wms` 的 `Samples~/WmsDemo/`**：演示用 Prefabs / Resources / Sprites。
-- **`Samples~/Frame Sample/Adapters/HighlightPlus/`**：可选 HighlightPlus 接口实现。海康对接不在包和示例里。
+- **`Samples~/Frame Sample/Adapters/HighlightPlus/`**：可选 HighlightPlus 接口实现。海康对接在可选包 `frame.hikvision`。
 - **日历**：`frame.wms` 的 `ThirdParty/ZCalendar`。**图表**：宿主工程 `Assets/ThirdParty/XCharts`（绑定在 `Sample/Frame.Core.XCharts`），不在 Frame Sample 里。
 - JSON Binding 菜单：`Tools/Frame/JSON Binding Editor`。
 

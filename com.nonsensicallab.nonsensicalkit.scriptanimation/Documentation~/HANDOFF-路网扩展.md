@@ -6,7 +6,7 @@
 
 - 路网核心：`Packages/com.nonsensicallab.nonsensicalkit.scriptanimation/ScriptAnimation/Runtime/Path/`
 - 路网编辑器：`Packages/com.nonsensicallab.nonsensicalkit.scriptanimation/ScriptAnimation/Editor/Path/`
-- 业务实现（例如海康）：独立文件夹，只引用 `NonsensicalKit.ScriptAnimation.Runtime`，**禁止**路网核心 `using` 业务命名空间
+- 业务实现（例如海康，包 `com.nonsensicallab.nonsensicalkit.frame.hikvision`）：独立文件夹，只引用 `NonsensicalKit.ScriptAnimation.Runtime`，**禁止**路网核心 `using` 业务命名空间
 
 路网认识的只有：
 

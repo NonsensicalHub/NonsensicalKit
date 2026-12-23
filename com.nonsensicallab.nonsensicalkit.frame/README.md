@@ -1,6 +1,6 @@
 # NonsensicalKit.Frame
 
-`com.nonsensicallab.nonsensicalkit.frame`（显示名 NonsensicalKit.Frame）是 DaTang Frame：窗口、UI、MQTT、视频。WMS 业务件在 `frame.wms` 包。海康 AGV 与设备状态不在本包，也不在示例里，导入本包不会带上。当前版本 **1.0.0**，`unity` 为 **2021.3**。
+`com.nonsensicallab.nonsensicalkit.frame`（显示名 NonsensicalKit.Frame）是 DaTang Frame：窗口、UI、MQTT、视频。WMS 业务件在 `frame.wms` 包。海康 AGV 在可选包 `frame.hikvision`，导入本包不会带上。当前版本 **1.0.0**，`unity` 为 **2021.3**。
 
 宿主 `Packages/manifest.json` 用 `file:../Kits/com.nonsensicallab.nonsensicalkit.frame` 引用。
 

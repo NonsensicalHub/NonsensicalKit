@@ -15,7 +15,7 @@ namespace Frame.Core.Abstractions
 
     /// <summary>
     /// AGV 状态带回放后端：解析 JSONL、发布实况同款事件、可选暂停实况请求。
-    /// 实现在宿主海康对接（`HikvisionAgvTapeBackend`）。
+    /// 实现由可选适配器提供（例如 frame.hikvision 的磁带后端）。
     /// </summary>
     public interface IAgvStatusTapePlaybackBackend
     {

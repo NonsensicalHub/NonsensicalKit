@@ -1,6 +1,6 @@
 【位置】本目录位于 UPM 包 com.nonsensicallab.nonsensicalkit.frame 的 Frame/ 下（非 Assets/Frame）。包版本 1.0.0。包根 README.md 列出依赖和示例入口。
 示例在 Samples~/Frame Sample（目录名有空格。Package Manager → NonsensicalKit.Frame → Frame Sample，导入后出现在 Assets/Samples/...）。
-宿主工程已通过 manifest file: 引用本包即可使用 Frame.Core；仓储项目再引用 frame.wms 包。海康对接不在本包，也不在示例里，导入包不会带上。
+宿主工程已通过 manifest file: 引用本包即可使用 Frame.Core；仓储项目再引用 frame.wms 包。海康对接在可选包 frame.hikvision，导入本包不会带上。
 XCharts 不在本包、也不在 Frame Sample。插件在宿主 Assets/ThirdParty/XCharts。ZCalendar 在 frame.wms 包内。
 
 Frame — 可复用框架（UI + 数字孪生运行时）
@@ -27,13 +27,13 @@ Frame — 可复用框架（UI + 数字孪生运行时）
    - 说明：不自带 Resources/Services 服务预制体；由宿主项目提供
    - 说明：XCharts binder（Frame.Core.XCharts）在宿主 Assets/ThirdParty/XCharts/Sample，不在 Frame Sample
 
-2) frame.wms 包 — 仓储/冷链业务件，说明见该包 README。海康对接不在本包，也不在示例里
-   - 主程序集不依赖 ZCalendar / XCharts / 海康
-   - Twin HTTP 路径见 WmsUrls（不在 Core.URLS）
+2) frame.wms 包 — 仓储/冷链业务件，说明见该包 README。海康对接在可选包 frame.hikvision
+   - 主程序集不依赖 ZCalendar / XCharts / frame.hikvision
+   - Twin HTTP 路径见 WmsUrls（不在 Core.URLS）；海康 RCS 路径见 HikvisionUrls
 
 3) Samples~/Frame Sample/
    - 不含 XCharts
-   - Adapters（HighlightPlus）、WindowExamples、Scenes。WmsDemo / ColorPickerDemo 在 frame.wms 包。海康适配器不在包和示例里
+   - Adapters（HighlightPlus）、WindowExamples、Scenes。WmsDemo / ColorPickerDemo 在 frame.wms 包。海康适配器在 frame.hikvision
 
 宿主项目需提供的服务预制体
 - 放在任意 Resources/Services/ 下，与代码约定一致：
@@ -43,7 +43,7 @@ Frame — 可复用框架（UI + 数字孪生运行时）
 - 注视相机：在场景 FocusPointManager 上配置 m_focusCameraPrefab（或直接指定 m_camera）
 
 可选适配器接线（无反射）
-- AGV：实现 IAgvStatusTapePlaybackBackend，并向 FrameOptionalServices 注册。本包和示例不带海康实现
+- AGV：实现 IAgvStatusTapePlaybackBackend，并向 FrameOptionalServices 注册。海康实现在可选包 frame.hikvision
 - 高亮：外部给 FocusPointManager.HighlightHandler 赋值
 - 缺失时：AGV 播放跳过并 Warning；Focus 需要高亮但未注入 Handler 时 Warning 一次并跳过
 
@@ -59,7 +59,7 @@ Frame — 可复用框架（UI + 数字孪生运行时）
 
 命名空间
 - Core：Frame.Core.*（按目录）；可选 Frame.Core.Mqtt / Frame.Core.VLC；图表绑定 Frame.Core.XCharts 在宿主 Assets/ThirdParty/XCharts
-- 业务件（frame.wms 包）：Frame.BizKit.WMS.*。海康实现不在包内，由使用方自己的工程提供
+- 业务件（frame.wms 包）：Frame.BizKit.WMS.*。海康：NonsensicalKit.Frame.Hikvision（可选包 frame.hikvision）
 - 旧 Framework.Core / Frame.VideoPlayer / Frame.Equipment / Frame.RealTimeAlarm / CusAttribute 已迁入
 
 

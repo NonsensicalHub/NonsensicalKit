@@ -1,0 +1,26 @@
+{
+  "name": "com.nonsensicallab.nonsensicalkit.frame.hikvision",
+  "displayName": "NonsensicalKit.Frame.Hikvision",
+  "author": {
+    "name": "NonsensicalLab"
+  },
+  "version": "1.0.0",
+  "unity": "2021.3",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NonsensicalHub/NonsensicalKit.git",
+    "directory": "com.nonsensicallab.nonsensicalkit.frame.hikvision",
+    "gitcode": "https://gitcode.com/NonsensicalLab/NonsensicalKit.git"
+  },
+  "description": "可选海康 RCS-Lite AGV 适配器：HTTP 轮询、路网点位 Feature、孪生车体、地图导入与状态磁带。依赖 frame 与 frame.wms，导入后才有海康能力。",
+  "dependencies": {
+    "com.cysharp.unitask": "2.3.1",
+    "com.nonsensicallab.nonsensicalkit.core": "1.0.0",
+    "com.nonsensicallab.nonsensicalkit.digitaltwin": "1.0.0",
+    "com.nonsensicallab.nonsensicalkit.frame": "1.0.0",
+    "com.nonsensicallab.nonsensicalkit.frame.wms": "1.0.0",
+    "com.nonsensicallab.nonsensicalkit.scriptanimation": "1.0.0",
+    "com.unity.nuget.newtonsoft-json": "3.2.1"
+  }
+}

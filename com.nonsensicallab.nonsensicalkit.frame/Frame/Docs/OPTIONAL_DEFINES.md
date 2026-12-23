@@ -21,7 +21,7 @@
 | `Frame.Core.Mqtt` / `Frame.Core.Network.Editor` | `Frame/Plugins/MQTTnet.dll`（工程内只能有一份同名 DLL） | true |
 | `Frame.Core.XCharts` | 宿主 `Assets/ThirdParty/XCharts` | — |
 
-`Frame.BizKit.WMS*`、`ZCalendar` 已搬到 `frame.wms` 包，不再是本包的可选程序集。海康对接不在本包，也不在示例里。
+`Frame.BizKit.WMS*`、`ZCalendar` 已搬到 `frame.wms` 包，不再是本包的可选程序集。海康对接在可选包 `frame.hikvision`。
 
 `LoopScrollRect` 自带 Demo 受 `LOOP_SCROLL_RECT_DEMO` 约束，默认不编译。
 

@@ -8,7 +8,7 @@ using UnityEngine;
 
 /// <summary>
 /// AGV JSONL 录制回放：按 unixMs 时间轴播放。
-/// 具体海康解析/发布由 <see cref="IAgvStatusTapePlaybackBackend"/> 提供（宿主海康适配器注册）。
+/// 具体解析/发布由 <see cref="IAgvStatusTapePlaybackBackend"/> 提供（可选适配器注册）。
 /// </summary>
 
 namespace Frame.Core.RecordPlayback
@@ -28,7 +28,7 @@ public class AgvStatusTapePlayer : NonsensicalMono, IRecordPlaybackPlayer
     [Tooltip("开始播放时跳过开头「位置未变」的空闲段，直接从首次位移前一帧起播。")]
     [SerializeField] private bool m_skipLeadingIdle = true;
 
-    [Tooltip("可选：直接拖入 HikvisionAgvTapeBackend；为空则用 FrameOptionalServices 注册表。")]
+    [Tooltip("可选：直接拖入 IAgvStatusTapePlaybackBackend 实现；为空则用 FrameOptionalServices 注册表。")]
     [SerializeField] private MonoBehaviour m_backendBehaviour;
 
     [ShowNonSerializedField] private string _playTime = string.Empty;
@@ -360,7 +360,7 @@ public class AgvStatusTapePlayer : NonsensicalMono, IRecordPlaybackPlayer
         _missingBackendWarned = true;
         Debug.LogWarning(
             "[AgvStatusTapePlayer] 未找到 IAgvStatusTapePlaybackBackend。" +
-            "请在场景挂载 HikvisionAgvTapeBackend，或拖到 m_backendBehaviour。播放已跳过。");
+            "请在场景挂载实现，或拖到 m_backendBehaviour。播放已跳过。");
     }
 
     private static int FindLeadingIdleEnd(List<IAgvStatusTapeFrame> frames)

@@ -13,7 +13,7 @@ namespace NonsensicalKit.DigitalTwin.Editor.Render
     /// </summary>
     public sealed class LitDitherShaderGUI : BaseShaderGUI
     {
-        private static class Styles
+        private static class LitDitherStyles
         {
             public static readonly GUIContent DitherVisibility = EditorGUIUtility.TrTextContent(
                 "Dither Visibility",
@@ -56,7 +56,7 @@ namespace NonsensicalKit.DigitalTwin.Editor.Render
 
         public override void FillAdditionalFoldouts(MaterialHeaderScopeList materialScopesList)
         {
-            materialScopesList.RegisterHeaderScope(Styles.DetailInputsLabel, Expandable.Details, _ => DrawDetailArea());
+            materialScopesList.RegisterHeaderScope(LitDitherStyles.DetailInputsLabel, Expandable.Details, _ => DrawDetailArea());
         }
 
         public override void FindProperties(MaterialProperty[] properties)
@@ -187,14 +187,14 @@ namespace NonsensicalKit.DigitalTwin.Editor.Render
             EditorGUI.BeginChangeCheck();
             EditorGUI.showMixedValue = _ditherVisibility.hasMixedValue;
             float value = EditorGUILayout.Slider(
-                Styles.DitherVisibility,
+                LitDitherStyles.DitherVisibility,
                 _ditherVisibility.floatValue,
                 DitherVisibilityMin,
                 DitherVisibilityMax);
             EditorGUI.showMixedValue = false;
             if (EditorGUI.EndChangeCheck())
             {
-                materialEditor.RegisterPropertyChangeUndo(Styles.DitherVisibility.text);
+                materialEditor.RegisterPropertyChangeUndo(LitDitherStyles.DitherVisibility.text);
                 _ditherVisibility.floatValue = Mathf.Clamp(value, DitherVisibilityMin, DitherVisibilityMax);
             }
 
@@ -203,7 +203,7 @@ namespace NonsensicalKit.DigitalTwin.Editor.Render
             float visibility = Mathf.Clamp(_ditherVisibility.floatValue, DitherVisibilityMin, DitherVisibilityMax);
             if (visibility > DitherVisibilityMin && visibility < DitherVisibilityMax)
             {
-                EditorGUILayout.HelpBox(Styles.DitherActiveHint.text, MessageType.Info, false);
+                EditorGUILayout.HelpBox(LitDitherStyles.DitherActiveHint.text, MessageType.Info, false);
             }
 
             EditorGUILayout.Space(2);
@@ -231,26 +231,26 @@ namespace NonsensicalKit.DigitalTwin.Editor.Render
                 return;
             }
 
-            materialEditor.TexturePropertySingleLine(Styles.DetailMaskText, _detailMask);
+            materialEditor.TexturePropertySingleLine(LitDitherStyles.DetailMaskText, _detailMask);
             materialEditor.TexturePropertySingleLine(
-                Styles.DetailAlbedoMapText,
+                LitDitherStyles.DetailAlbedoMapText,
                 _detailAlbedoMap,
                 _detailAlbedoMap.textureValue != null ? _detailAlbedoMapScale : null);
 
             if (_detailAlbedoMapScale != null && _detailAlbedoMapScale.floatValue != 1.0f)
             {
-                EditorGUILayout.HelpBox(Styles.DetailAlbedoMapScaleInfo.text, MessageType.Info, true);
+                EditorGUILayout.HelpBox(LitDitherStyles.DetailAlbedoMapScaleInfo.text, MessageType.Info, true);
             }
 
             var detailAlbedoTexture = _detailAlbedoMap.textureValue as Texture2D;
             if (detailAlbedoTexture != null &&
                 GraphicsFormatUtility.IsSRGBFormat(detailAlbedoTexture.graphicsFormat))
             {
-                EditorGUILayout.HelpBox(Styles.DetailAlbedoMapFormatError.text, MessageType.Warning, true);
+                EditorGUILayout.HelpBox(LitDitherStyles.DetailAlbedoMapFormatError.text, MessageType.Warning, true);
             }
 
             materialEditor.TexturePropertySingleLine(
-                Styles.DetailNormalMapText,
+                LitDitherStyles.DetailNormalMapText,
                 _detailNormalMap,
                 _detailNormalMap.textureValue != null ? _detailNormalMapScale : null);
             materialEditor.TextureScaleOffsetProperty(_detailAlbedoMap);

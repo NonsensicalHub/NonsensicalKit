@@ -28,7 +28,7 @@
 | `Frame.BizKit.WMS.ZCalendar` | `WMS/Scripts/Optional/ZCalendar/` |
 | `ZCalendar`（第三方，含 LoopScrollRect） | `ThirdParty/ZCalendar/` |
 
-海康 AGV 对接不在本包，也不在示例里。导入本包不会带上，由使用方自己的工程提供。
+海康 AGV 对接在可选包 `com.nonsensicallab.nonsensicalkit.frame.hikvision`。本包本体不依赖海康。WmsDemo 里的 `EquipmentStatus/` 有海康包才编译。
 
 ## 示例
 
@@ -36,5 +36,5 @@ Package Manager → **NonsensicalKit.Frame.WMS** → Samples。
 
 | 显示名 | 说明 | 包内路径 |
 | --- | --- | --- |
-| WmsDemo | 货位随机、库存高亮、详情标签、搜索工具；说明见该目录 `README.md` | `Samples~/WmsDemo` |
+| WmsDemo | 货位随机、库存高亮、详情标签、搜索工具；含 `EquipmentStatus/`（有海康包才编译） | `Samples~/WmsDemo` |
 | ColorPickerDemo | ColorPicker 演示场景 | `Samples~/ColorPickerDemo` |

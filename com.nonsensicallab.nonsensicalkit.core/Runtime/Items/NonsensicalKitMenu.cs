@@ -67,10 +67,6 @@ namespace NonsensicalKit.Core
             public const int ResourceGitImport = 320;
             public const int ResourceThumbnail = 321;
             public const int ResourceLibVlc = 322;
-
-            public const int HikvisionMapImport = 340;
-            public const int HikvisionApiTest = 341;
-            public const int HikvisionClampGizmo = 342;
         }
 
         public static class DigitalTwin

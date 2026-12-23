@@ -5,7 +5,7 @@
 ## 已做
 - Frame.Core 去掉对 LibVLCSharp / MQTTnet / XCharts 的硬依赖；拆出 `Frame.Core.VLC` / `Frame.Core.Mqtt` / `Frame.Core.XCharts`。
 - 海康 / EquipmentStatus / VLC：`autoReferenced=false`。`Frame.BizKit.WMS` 主程序集仍 autoReferenced。
-- Twin/海康路径从 `URLS` 迁到 `WmsUrls`（BizKit）。
+- Twin/海康路径从 `URLS` 迁到 `WmsUrls`（BizKit）。海康 RCS 已再迁到 `frame.hikvision` 的 `HikvisionUrls`。
 - 生命周期与空引用：ProfileContentRoll 反订阅、FocusPoint TryGet、DigitalTwinUI Unregister、RequestBase 定时器幂等、WindowContainerManager IOCC 清理、VLC 判空与 LibVLC 引用计数。
 - 鉴权：Server 条目可单独填 Authorization；MQTT 测试窗不再持久化密码。
 - 源文件补齐 namespace，避免与宿主 Assets 旧脚本 CS0433。

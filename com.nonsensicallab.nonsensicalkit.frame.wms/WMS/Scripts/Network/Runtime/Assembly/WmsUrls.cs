@@ -1,7 +1,7 @@
 using Frame.Core.Network;
 
 /// <summary>
-/// 仓储 / 冷链 / 海康 RCS 接口路径（BizKit）。Core 仅提供 <see cref="URLS.Api"/>。
+/// 仓储 / 冷链 Twin 接口路径（BizKit）。Core 仅提供 <see cref="URLS.Api"/>。海康 RCS 路径在 frame.hikvision 的 HikvisionUrls。
 /// </summary>
 
 namespace Frame.BizKit.WMS.Network
@@ -37,11 +37,5 @@ public static class WmsUrls
 
     public static string GetOutboundPendingList(string serverKey) =>
         URLS.Api(serverKey, "/api/wms/outbound/pending-list");
-
-    public static string PostQueryAgvStatus(string serverKey) =>
-        URLS.Api(serverKey, "/rcms-dps/rest/queryAgvStatus");
-
-    public static string PostQueryTaskStatus(string serverKey) =>
-        URLS.Api(serverKey, "/rcms/services/rest/hikRpcService/queryTaskStatus");
 }
 }

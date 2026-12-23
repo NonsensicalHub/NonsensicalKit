@@ -1,0 +1,24 @@
+{
+    "name": "NonsensicalKit.Frame.Hikvision",
+    "rootNamespace": "NonsensicalKit.Frame.Hikvision",
+    "references": [
+        "Frame.Core",
+        "Frame.BizKit.WMS",
+        "UniTask",
+        "NonsensicalKit.Core.Runtime",
+        "NonsensicalKit.NaughtyAttributes",
+        "NonsensicalKit.DigitalTwin.Motion",
+        "NonsensicalKit.ScriptAnimation.Runtime"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [
+        "Newtonsoft.Json.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -8,7 +8,7 @@
 ## 程序集
 | 程序集 | 路径 | 说明 |
 |--------|------|------|
-| `Frame.BizKit.WMS` | `WMS/` | 主业务程序集；依赖 `Frame.Core`，**不**依赖 ZCalendar / XCharts / 海康 |
+| `Frame.BizKit.WMS` | `WMS/` | 主业务程序集；依赖 `Frame.Core`，**不**依赖 ZCalendar / XCharts / `frame.hikvision` |
 | `Frame.BizKit.WMS.Editor` | `WMS/Scripts/Editor/` | 编辑器工具 |
 | `Frame.BizKit.WMS.ZCalendar` | `WMS/Scripts/Optional/ZCalendar/` | 可选：`SearchTool`（日历在本包 `ThirdParty/ZCalendar`） |
 | `Frame.BizKit.WMS.ColorPicker` | `WMS/Scripts/Optional/ColorPicker/` | 可选：ColorPicker |
@@ -16,7 +16,7 @@
 ## 可选依赖从哪来
 - **ZCalendar**：本包 `ThirdParty/ZCalendar`，不必 Import Sample。
 - **XCharts**：宿主工程 `Assets/ThirdParty/XCharts`（`XCharts.Runtime`，绑定在同目录 `Sample/` 的 `Frame.Core.XCharts`）。不在 Frame Sample 里。
-- **海康**：不在本包，也不在示例里。导入这些包不会带上，由使用方自己的工程提供。
+- **海康**：可选包 `com.nonsensicallab.nonsensicalkit.frame.hikvision`。主程序集不依赖。WmsDemo 的 `EquipmentStatus/` 有海康包才编译。
 
 ## 边界
 - `frame` 包 **不得**引用本包。

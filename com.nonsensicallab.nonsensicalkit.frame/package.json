@@ -13,7 +13,7 @@
     "directory": "com.nonsensicallab.nonsensicalkit.frame",
     "gitcode": "https://gitcode.com/NonsensicalLab/NonsensicalKit.git"
   },
-  "description": "Frame 通用应用框架：窗口/UI、数据绑定、MQTT/HTTP 网络、视频、聚焦相机、录制回放。仓储业务在 frame.wms。海康对接不在本包，也不在示例里。",
+  "description": "Frame 通用应用框架：窗口/UI、数据绑定、MQTT/HTTP 网络、视频、聚焦相机、录制回放。仓储业务在 frame.wms。海康对接在可选包 frame.hikvision，不在本包与示例里。",
   "dependencies": {
     "com.cysharp.unitask": "2.3.1",
     "com.nonsensicallab.nonsensicalkit.core": "1.0.0",
