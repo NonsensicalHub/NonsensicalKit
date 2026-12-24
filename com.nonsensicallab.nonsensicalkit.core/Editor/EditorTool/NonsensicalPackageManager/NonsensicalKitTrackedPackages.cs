@@ -93,6 +93,7 @@ namespace NonsensicalKit.Core.Editor
             Create("ScriptAnimation", "scriptanimation"),
             Create("WarehouseSimulation", "warehousesimulation"),
             Create("Practicum", "practicum"),
+            Create("VisualMotion", "visualmotion"),
             Create("Visualization", "visualization"),
             Create("Frame", "frame"),
             Create("Frame.WMS", "frame.wms"),

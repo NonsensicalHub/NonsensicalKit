@@ -24,6 +24,7 @@ namespace NonsensicalKit.Frame.Hikvision
             ApproachRotateNode = 1,
             RotateInPlace = 2
         }
+        
         public enum RobotDirMode
         {
             [InspectorName("角度（度）")]

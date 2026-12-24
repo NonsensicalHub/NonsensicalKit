@@ -314,11 +314,12 @@ namespace NonsensicalKit.Core.Editor.Tools
                         ScanPrefabAsset(assetPath, session, results);
                         break;
                     case ".asset":
-                        ScanLoadedObjects(assetPath, session, results);
+                        // 丢失脚本由后面的文本检查报告，这里不再重复检查。
+                        ScanLoadedObjects(assetPath, session, results, false);
                         ScanYaml(assetPath, session, results, true);
                         break;
                     default:
-                        ScanLoadedObjects(assetPath, session, results);
+                        ScanLoadedObjects(assetPath, session, results, true);
                         break;
                 }
             }
@@ -521,7 +522,12 @@ namespace NonsensicalKit.Core.Editor.Tools
             }
         }
 
-        static void ScanLoadedObjects(string assetPath, Session session, List<Issue> results)
+        /// <summary>
+        /// 检查文件内的全部序列化对象，包括子资源。
+        /// 动画控制器的状态、状态机、过渡、混合树，以及预设、精灵图集、音频混音器、字体等
+        /// 都不是 ScriptableObject，按类型过滤会漏掉它们保存的引用，所以这里不再按类型过滤。
+        /// </summary>
+        static void ScanLoadedObjects(string assetPath, Session session, List<Issue> results, bool checkMissingScripts)
         {
             UnityEngine.Object[] objects = AssetDatabase.LoadAllAssetsAtPath(assetPath);
             if (objects == null)
@@ -530,6 +536,7 @@ namespace NonsensicalKit.Core.Editor.Tools
             }
 
             var seen = new HashSet<int>();
+            var hierarchies = new List<GameObject>();
             for (int i = 0; i < objects.Length; i++)
             {
                 if (session.IsCancelled)
@@ -543,13 +550,65 @@ namespace NonsensicalKit.Core.Editor.Tools
                     continue;
                 }
 
-                if (obj is GameObject || obj is Component || !IsSerializedTarget(obj))
+                if (obj is GameObject gameObject)
+                {
+                    // 模型预制体等文件里的对象层级，按层级检查组件和丢失脚本。
+                    if (gameObject.transform == null || gameObject.transform.parent == null)
+                    {
+                        hierarchies.Add(gameObject);
+                    }
+
+                    continue;
+                }
+
+                if (obj is Component)
                 {
                     continue;
                 }
 
-                ScanSerialized(obj, assetPath, obj.name, obj.GetType().Name, false, session, results);
+                try
+                {
+                    ScanSerialized(obj, assetPath, SubAssetLabel(obj, assetPath), obj.GetType().Name, false, session, results, checkMissingScripts);
+                }
+                catch (Exception exception)
+                {
+                    session.TryAdd(results, new Issue
+                    {
+                        Kind = IssueKind.ScanError,
+                        AssetPath = assetPath,
+                        HierarchyPath = SubAssetLabel(obj, assetPath),
+                        ComponentName = obj.GetType().Name,
+                        PropertyPath = exception.Message
+                    }, out _);
+                }
             }
+
+            for (int i = 0; i < hierarchies.Count; i++)
+            {
+                if (session.IsCancelled)
+                {
+                    return;
+                }
+
+                ScanHierarchy(hierarchies[i], assetPath, session, results, true);
+            }
+        }
+
+        static string SubAssetLabel(UnityEngine.Object obj, string assetPath)
+        {
+            if (obj == null)
+            {
+                return "";
+            }
+
+            UnityEngine.Object main = AssetDatabase.LoadMainAssetAtPath(assetPath);
+            if (main == obj)
+            {
+                return obj.name;
+            }
+
+            string name = string.IsNullOrEmpty(obj.name) ? "(未命名)" : obj.name;
+            return name + " [" + obj.GetType().Name + "]";
         }
 
         static void ScanSerialized(
@@ -559,7 +618,8 @@ namespace NonsensicalKit.Core.Editor.Tools
             string componentName,
             bool onlyOverrides,
             Session session,
-            List<Issue> results)
+            List<Issue> results,
+            bool checkMissingScript = false)
         {
             if (obj == null)
             {
@@ -567,6 +627,22 @@ namespace NonsensicalKit.Core.Editor.Tools
             }
 
             SerializedObject serialized = new SerializedObject(obj);
+            if (checkMissingScript && session.Options.MissingScripts && HasMissingScript(serialized))
+            {
+                if (!session.TryAdd(results, new Issue
+                {
+                    Kind = IssueKind.MissingScript,
+                    AssetPath = assetPath,
+                    HierarchyPath = hierarchy,
+                    ComponentName = string.IsNullOrEmpty(obj.name) ? componentName : obj.name,
+                    PropertyPath = "",
+                    GlobalId = ToGlobalId(obj)
+                }, out bool stopScript) && stopScript)
+                {
+                    return;
+                }
+            }
+
             SerializedProperty property = serialized.GetIterator();
             string globalId = null;
             string ownerId = null;
@@ -663,23 +739,16 @@ namespace NonsensicalKit.Core.Editor.Tools
             }
         }
 
-        static bool IsSerializedTarget(UnityEngine.Object obj)
+        /// <summary>
+        /// 资源对象的脚本丢失时，m_Script 指向的脚本无法解析。
+        /// 与场景文本检查一致：脚本引用为空（fileID 0）也视为丢失脚本。
+        /// </summary>
+        static bool HasMissingScript(SerializedObject serialized)
         {
-            return obj is ScriptableObject
-                   || obj is Material
-                   || obj is AnimationClip
-                   || obj is RuntimeAnimatorController
-                   || obj is AvatarMask
-#if UNITY_6000_0_OR_NEWER
-                   || obj is PhysicsMaterial
-#else
-                   || obj is PhysicMaterial
-#endif
-                   || obj is PhysicsMaterial2D
-                   || obj is GUISkin
-                   || obj is Flare
-                   || obj is TerrainData
-                   || obj is TerrainLayer;
+            SerializedProperty script = serialized.FindProperty("m_Script");
+            return script != null &&
+                   script.propertyType == SerializedPropertyType.ObjectReference &&
+                   script.objectReferenceValue == null;
         }
 
         static bool IsInheritedPrefabContent(GameObject gameObject)

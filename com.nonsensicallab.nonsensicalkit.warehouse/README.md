@@ -1,6 +1,6 @@
 # NonsensicalKit.Warehouse
 
-`com.nonsensicallab.nonsensicalkit.warehouse`（显示名 NonsensicalKit.Warehouse）放仓库货位与货物实例、GPU 拾取、库存多重高亮和参数化货架。当前版本 **1.0.0**，`unity` 为 **2021.3**。
+`com.nonsensicallab.nonsensicalkit.warehouse`（显示名 NonsensicalKit.Warehouse）放仓库货位与货物实例、GPU 拾取、库存多重高亮和参数化货架。当前版本 **1.0.0**，`unity` 为 **2021.3**。本包要兼容 Unity 2021.3 到 6000。
 
 此前 Warehouse 在 DigitalTwin 里，参数化货架在 Simulation 里，现在合并成独立包。`WarehouseManager` 实现了 Core 的 `ICellPositionProvider`，ScriptAnimation 的堆垛机动画通过这个接口取货位世界坐标，不再引用本包。
 

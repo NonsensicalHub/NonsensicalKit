@@ -1,6 +1,6 @@
 # NonsensicalKit.Frame.WMS
 
-`com.nonsensicallab.nonsensicalkit.frame.wms`（显示名 NonsensicalKit.Frame.WMS）放基于 Frame 的仓储/冷链业务件：货位交互、库存与设备信息 UI、实时告警、网络请求、ColorPicker、ZCalendar 搜索。当前版本 **1.0.0**，`unity` 为 **2021.3**。
+`com.nonsensicallab.nonsensicalkit.frame.wms`（显示名 NonsensicalKit.Frame.WMS）放基于 Frame 的仓储/冷链业务件：货位交互、库存与设备信息 UI、实时告警、网络请求、ColorPicker、ZCalendar 搜索。当前版本 **1.0.0**，`unity` 为 **2021.3**。本包要兼容 Unity 2021.3 到 6000。
 
 此前在 Frame 包的 `Frame/BizKit/WMS`。拆出后 Frame 本体不再依赖仓库包。
 

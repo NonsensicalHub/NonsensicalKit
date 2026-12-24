@@ -1,62 +1,36 @@
 ﻿# ScriptAnimation
 
-兼容 Timeline 的脚本动画模块（PlayableDirector 驱动）。
-用于数字孪生场景中的路网移动、叉车取放货、堆垛机货位双轴运动、六轴机械臂点到点 IK。镜头用本包的 CineShot Track，也可改用官方 Cinemachine Track（不要两套同时拍同一主体）。
+ScriptAnimation 是本包里兼容 Timeline 的脚本动画模块，由 PlayableDirector 驱动。
+它用来在数字孪生、仓储场景里，用 Timeline 给设备排动作：在 Timeline 上放 Clip，设备就按 Clip 配置的路网、货点、速度等参数运动，不用逐帧 K 动画。
 
-命名空间：NonsensicalKit.ScriptAnimation（Runtime）/ .Editor / .Demo
-主轨：ScriptMovementTrack（移动/车体）、ScriptDedicatedTrack（机械臂 / 特效 / 世界旋转锁定等专用），均继承 ScriptAnimTrackBase。
-机械臂、Fade/Blink、OpenBox、FilmWrap、WorldRotationLock 等均挂在 ScriptDedicatedTrack 上（业务上一条轨实例只用一种 Clip）。
-程序集：NonsensicalKit.ScriptAnimation.Runtime / .Editor / .Demo（Demo 不 autoReferenced，不进入产品程序集）
+能做的事：
+  - 路网移动、直线移动、瞬移，以及原地旋转、三点转向、贝塞尔拐弯、倒车掉头
+  - 叉车、潜伏车（举升 AGV）、CTU、穿梭车取放货
+  - 堆垛机按货位坐标行走、升降、伸叉
+  - 六轴、五轴机械臂按点位巡航（IK）
+  - 开箱、缠膜
+  - 透明度、间隔显隐、对象切换、姿态改变、依次换位、摇摆翻转、世界旋转锁定等通用效果
 
+第一次使用：先导入示例看 ScriptAnimationDemo.unity（见文末「Demo 自检」），再按「快速用法」在自己的场景里搭。
 
-依赖
-----
-必需：
-  - Unity Timeline（com.unity.timeline）
-  - NonsensicalKit.Core.Runtime（Int4 等）
-  - 货位解析：StackerAnim 通过 Core 的 ICellPositionProvider 取世界坐标，实现者可以是 warehouse 包的 WarehouseManager，也可以是本包的 CellPositionTable。本包不引用 warehouse 包
+镜头：用本包的 CineShot Track，也可改用官方 Cinemachine Track（不要两套同时拍同一主体）。CineShot 的用法见 `CineShot/Docs/使用说明.md`。
 
-镜头：
-  - CineShot（本包 `CineShot/`，依赖 Cinemachine、Mathematics、Splines）
+## 内容
 
-本包 `package.json`：版本 1.0.0，`unity` 2021.3。依赖 core 1.0.0、Cinemachine 2.10.3、Mathematics 1.2.6、URP 12.1.15、Splines 2.1.0、Timeline 1.6.5。
+- 快速用法
+- 组件 ↔ Clip 绑定
+- Clip 能力摘要
+- 已知限制与注意
+- Demo 自检
+- 依赖、命名空间与程序集
+- 目录
 
-包内路径
---------
-模块：`ScriptAnimation/`、`CineShot/`（包 `com.nonsensicallab.nonsensicalkit.scriptanimation`）
-示例：`Samples~/ScriptAnimation/`、`Samples~/CineDemo/`（Package Manager → NonsensicalKit.ScriptAnimation）
-文档：`Documentation~/README.md`
+## 轨道与组件的对应关系
 
-
-目录
-----
-Runtime/
-  Core/       ScriptAnimActor / PathMoveActor / ScriptAnimPoint / AxisMotionProfile / 时长协议
-  Path/       PathNetwork + PathNode + PathQuery
-  Forklift/   （已并入 Actors/ForkliftAnim）
-  LatentAgv/  （已并入 Actors/LatentAgvAnim）
-  Actors/     ForkliftAnim / LatentAgvAnim / CtuAnim / ShuttleAnim 等
-  Stacker/    StackerAnim / CellPositionTable（ICellPositionProvider 实现）
-  RobotArm/   RobotArmAnim / RobotArmIk（五轴见 RobotArm5）
-  OpenBox/    OpenBoxAnim / FoldableCarton / CartonRigConfig（生成折痕节点树）
-  FilmWrap/   FilmWrapAnim + FilmWrap.shader；缠膜机路径/喷嘴/膜带（WrapPath 等）
-  Timeline/
-    ScriptAnim/   ScriptAnimTrackBase + ScriptMovementTrack / ScriptDedicatedTrack
-    PathMove/     PathMoveClip
-    Teleport/     TeleportClip
-    Forklift/     ForkliftClip
-    LatentAgv/    LatentAgvClip
-    Ctu/          CtuClip
-    Shuttle/      ShuttleClip
-    Stacker/      StackerClip / StackerForkClip
-    RobotArm/     RobotArmClip
-    OpenBox/      OpenBoxClip
-    FilmWrap/     FilmWrapClip
-Editor/       路网按钮、Clip 时长同步、Clip/Track 自定义 Inspector、Demo 菜单、CartonRigConfig 手柄
-  Samples~/ScriptAnimation/  独立程序集 NonsensicalKit.ScriptAnimation.Demo（autoReferenced 为 false）
-  Materials/  统一 Demo 场景的材质与网格
-  Scripts/    ScriptAnimationDemoGuide（1–9 与 F1–F10 看单个展区，0 回总览）
-  场景只有 ScriptAnimationDemo.unity 与 PathSlopeFollowDemo.unity，没有独立的 OpenBox / FilmWrapping 目录
+- 两条主轨：ScriptMovementTrack（移动 / 车体）和 ScriptDedicatedTrack（机械臂 / 特效 / 世界旋转锁定等专用），都继承 ScriptAnimTrackBase。
+- ScriptMovementTrack 绑定 ScriptMovementActor 及其子类：PathMoveActor、ForkliftAnim、LatentAgvAnim、CtuAnim、ShuttleAnim、StackerAnim。
+- ScriptDedicatedTrack 绑定 ScriptDedicatedActor 及其子类：机械臂、Fade / Blink、ObjectSwitch、PoseChange、SequentialPosition、SwingFlip、OpenBox、FilmWrap、WorldRotationLock 等。业务上一条轨实例只用一种 Clip。
+- CommentClip 两条轨都能放，只写文字说明，不驱动任何组件。
 
 
 快速用法
@@ -67,42 +41,59 @@ Editor/       路网按钮、Clip 时长同步、Clip/Track 自定义 Inspector�
      纯路径移动 → PathMoveActor
      叉车       → ForkliftAnim（指定 Fork）
      潜伏车     → LatentAgvAnim（指定 Platform）
+     CTU        → CtuAnim（举升、转台、夹爪、拨爪）
+     穿梭车     → ShuttleAnim（左右夹爪、左右夹紧、拨爪）
      堆垛机     → StackerAnim（m_warehouse 拖入 WarehouseManager 或 CellPositionTable，两者都实现 ICellPositionProvider；可选 Travel/Lift/Fork）
-     机械臂     → RobotArmAnim（六轴；轴点父子链配置，连杆由子轴点自动测量）
+     机械臂     → RobotArmAnim（六轴；轴点父子链配置，连杆由子轴点自动测量）；五轴用 RobotArm5Anim
      开箱       → OpenBoxAnim / FoldableCarton（可用 CartonRigConfig 生成折痕树）
      缠膜       → FilmWrapAnim（挂到已有膜模型根节点；圈数/螺距在组件上配）
        缠膜机在 ScriptAnimationDemo 场景里，没有单独的 FilmWrapping 场景
+     通用效果   → FadeAnim / BlinkAnim / ObjectSwitchAnim / PoseChangeAnim（多目标用 PoseChangeAnimMax）/ SequentialPositionAnim / SwingFlipAnim / WorldRotationLockAnim
 4. 新建 Timeline，添加 ScriptMovementTrack / ScriptDedicatedTrack，绑定上述组件
 5. 在轨上添加 Clip，配置参数；Track Inspector 用「按速度刷新本轨时长」
 6. 镜头：用本包的 CineShot Track（跟拍绑车体/货叉等实际在动的节点）或官方 Cinemachine Track，与脚本轨同 Timeline 对齐；不要两条镜头轨同时控制同一台主相机
 
 示例场景在 Samples~/ScriptAnimation（Package Manager 导入 ScriptAnimation）：
-  ScriptAnimationDemo.unity — 总览。ScriptAnimationDemoGuide：1–9 与 F1–F10 只显示一个展区，0 回到总览
+  ScriptAnimationDemo.unity — 总览，十九个展区。ScriptAnimationDemoGuide：1–9 与 F1–F10 只显示一个展区，0 回到总览
   PathSlopeFollowDemo.unity — 坡道路径跟随
-
 
 组件 ↔ Clip 绑定
 ----------------
-Clip              需要绑定的组件
+移动轨 ScriptMovementTrack：
+Clip                   需要绑定的组件
 -----------------------------------------------
-PathMoveClip      PathMoveActor（或 ForkliftAnim / LatentAgvAnim / CtuAnim / ShuttleAnim）
-BezierCornerClip  PathMoveActor（或派生车体）
-ReverseUTurnClip  PathMoveActor（或派生车体）
-ThreePointTurnClip PathMoveActor（或派生车体）
-RotateClip        PathMoveActor（或派生车体）
-TeleportClip      PathMoveActor（或派生车体）
-ForkliftClip      ForkliftAnim
-LatentAgvClip     LatentAgvAnim
-CtuClip           CtuAnim
-ShuttleClip       ShuttleAnim
-StackerClip       StackerAnim
-StackerForkClip   StackerAnim（且需指定 Fork）
-RobotArmClip      RobotArmAnim（ScriptDedicatedTrack）
-RobotArm5Clip     RobotArm5Anim（ScriptDedicatedTrack）
-OpenBoxClip       OpenBoxAnim（含 FoldableCarton）
-FilmWrapClip      FilmWrapAnim
-WorldRotationLockClip WorldRotationLockAnim（另建 ScriptDedicatedTrack）
-Fade / Blink 等   对应 *Anim（ScriptDedicatedTrack）
+PathMoveClip           PathMoveActor（或 ForkliftAnim / LatentAgvAnim / CtuAnim / ShuttleAnim）
+DirectMoveClip         PathMoveActor（或派生车体）
+TeleportClip           PathMoveActor（或派生车体）
+RotateClip             PathMoveActor（或派生车体）
+ThreePointTurnClip     PathMoveActor（或派生车体）
+BezierCornerClip       PathMoveActor（或派生车体）
+BezierDualCornerClip   PathMoveActor（或派生车体）
+ReverseUTurnClip       PathMoveActor（或派生车体）
+ForkliftClip           ForkliftAnim
+LatentAgvClip          LatentAgvAnim
+CtuClip                CtuAnim
+ShuttleClip            ShuttleAnim
+StackerClip            StackerAnim
+StackerForkClip        StackerAnim（且需指定 Fork）
+
+专用轨 ScriptDedicatedTrack：
+Clip                   需要绑定的组件
+-----------------------------------------------
+RobotArmClip           RobotArmAnim
+RobotArm5Clip          RobotArm5Anim
+OpenBoxClip            OpenBoxAnim（含 FoldableCarton）
+FilmWrapClip           FilmWrapAnim
+FadeClip               FadeAnim
+BlinkClip              BlinkAnim
+ObjectSwitchClip       ObjectSwitchAnim
+PoseChangeClip         PoseChangeAnim / PoseChangeAnimMax
+SequentialPositionClip SequentialPositionAnim
+SwingFlipClip          SwingFlipAnim
+WorldRotationLockClip  WorldRotationLockAnim（另建 ScriptDedicatedTrack）
+
+两条轨都能放：
+CommentClip            不需要绑定对象，只显示注释文字
 
 绑错类型会打 Warning，物体不会动。
 若场景曾用 ForkliftAnim + MotionStyle=举升 AGV 跑潜伏时序：请改绑 LatentAgvAnim 并换用 LatentAgvClip。
@@ -170,8 +161,95 @@ FilmWrap
   - 用专用 Shader 按分层螺旋上升裁切已有膜模型（每一层先绕 360°，再升高），不改原材质球资源
   - 组件上配置：轴向、顺时针、起始角、自下而上、圈数或每圈上升高度（米）、软边
   - Clip：FromProgress → ToProgress（0=未缠，1=缠满）；可拖拽时长
-  - 机器喷嘴/膜带：Runtime 另有 WrapPath / WrapNozzleDriver / WrapRibbonMesher / WrapProgressController。没有单独的 FilmWrapping 场景。总览场景里的缠膜机不自动播放、也不进 Timeline
+  - 机器喷嘴/膜带：Runtime 另有 WrapPath / WrapNozzleDriver / WrapRibbonMesher / WrapProgressController。没有单独的 FilmWrapping 场景。总览场景里的缠膜机不进 Timeline，由 WrapProgressController 自己播放并循环
 
+
+
+BezierCorner（贝塞尔直角弯，移动轨）
+  - ExposedReference：PrevNode / CornerNode / NextNode（路网节点），结束于 NextNode
+  - 在路网拐点处用二次贝塞尔切弯，出弯后直线到达 NextNode 并朝向下一段；开场位姿取前序 Clip 结束
+  - 「提前转弯距离」是入弯 / 出弯点距拐点的最大距离；可勾选「反向行驶」
+
+BezierDualCorner（双拐点贝塞尔弯，移动轨）
+  - ExposedReference：PrevNode / CornerNodeA / CornerNodeB / NextNode，结束于 NextNode
+  - Prev → CornerA → CornerB → Next，以两个拐点为控制点做三次贝塞尔切弯，出弯后直线到达 NextNode 并朝向下一段
+
+ReverseUTurn（倒车掉头，移动轨）
+  - ExposedReference：PrevNode / CornerNode / NextNode
+  - 在拐点处倒车旋转并对准下一段，再贝塞尔出弯；开场位姿取前序 Clip 结束
+
+ThreePointTurn（三点转向，移动轨）
+  - 窄道转向，只配左转 / 右转；开场位姿取前序 PathMove 等的结束位姿
+  - 前进 → 向对侧倒车圆弧转 90° 对准目标 → 再前进回到开场位置（朝向已转正）
+  - 前进、倒车圆弧半径、再前进共用「机动距离」
+
+Rotate（原地旋转，移动轨）
+  - 默认旋转一圈（360°），时长按角速度自动同步
+  - 位置模式：原地旋转（每帧写回开场落点）/ 仅旋转（不写位置，只改朝向）
+  - 当前角度 = 起始偏航角 + 方向 × 角度 × 进度，可大于 360°
+
+Ctu（CTU 取放货，移动轨）
+  - ExposedReference：可放货点（ScriptAnimPoint）；取放时车体不动
+  - 机构层级：车 → 举升 → 旋转 → 夹爪 → 拨爪
+  - 流程：升降到指定高度 → 旋转对准 → 侧伸 → 拨爪动作 → 收回 → 旋转回正 →（可选）恢复行驶高度
+  - 取货拨爪：开 → 锁；放货拨爪：锁 → 开。货物显隐切换叠在拨爪旋转时间内，无额外停顿
+  - 可配置：行驶 / 取放升降高度、夹爪收回 / 伸出偏移、结束后是否回行驶转角和行驶高度、各机构速度
+
+Shuttle（穿梭车取放货，移动轨）
+  - 取放时车体不动；没有举升和旋转
+  - 左右夹爪是独立节点（不可共用父节点），左右夹紧各自开关，未启用的一侧保持松开；拨爪可配多组
+  - Clip「伸出方向」只决定往左还是往右
+  - 取货：夹紧（松 → 夹）→ 侧伸 → 拨爪（开 → 锁）→ 收回
+  - 放货：侧伸 → 拨爪（锁 → 开）→ 收回 → 松开夹紧（夹 → 松）
+  - 货物显隐切换叠在拨爪旋转时间内，无额外停顿
+
+RobotArm5（五轴机械臂，专用轨）
+  - 点位链表 Clip，路径：默认姿态（Home）→ 点位… → 默认姿态（Home）
+  - 场景点位用 ScriptAnimPoint，解析成功时覆盖对应点位坐标
+  - 各点可勾选「指定第五轴角」，未指定时继承前序点 / 起点的 J5
+  - 「末端朝下」时保持 J5 在目标正上方（J4 俯仰）；与六轴 RobotArmClip 互不影响
+
+OpenBox（开箱，专用轨）
+  - 驱动 OpenBoxAnim（含 FoldableCarton），在 Clip 时长内插值所选阶段
+  - 阶段分侧壁、底盖短边 / 长边、顶盖短边 / 长边，每项可单独勾选是否插值并设起点、终点（未勾选的保持前序 Clip 终点）
+  - 可勾选「从当前/前序开姿」：忽略 From，从前序终点（无前序则用组件默认状态）插到 To
+  - 目标用时为 0 时瞬间到位；默认可拖拽 Clip 控制时长
+
+Fade（透明度，专用轨）
+  - 驱动 FadeAnim，在 Clip 时长内把自身与子节点 Renderer 的透明度从起始值插到结束值（1 = 不透明）
+  - 用 MaterialPropertyBlock 写入，不改 sharedMaterial；可配缓动曲线
+
+Blink（间隔显隐，专用轨）
+  - 驱动 BlinkAnim，在 Clip 时长内按「切换次数」均匀切换目标显隐，可设起始可见
+  - 勾选自动同步时长时，Clip 时长 = 切换次数 × 间隔
+  - 目标为本物体时，隐藏改用 Renderer.enabled，避免 SetActive 停掉 Timeline 采样
+
+ObjectSwitch（对象切换，专用轨）
+  - 驱动 ObjectSwitchAnim 的候选对象列表，Clip 生效期间只显示「显示索引」对应的对象，其余全部隐藏
+  - 索引从 0 开始；越界或为负数时全部隐藏
+
+PoseChange（姿态改变，专用轨）
+  - 驱动 PoseChangeAnim（单对象）或 PoseChangeAnimMax（多对象，每个命名姿态为各控制对象分别配置位姿）
+  - 在组件上配置任意数量命名姿态（位置 / 旋转 / 缩放，可分别开关），Clip 按名称选目标姿态，从进入时位姿插值到位
+  - 姿态列表第一项作为无前序 Clip 时的开场姿态
+  - 目标用时为 0 时瞬间改变；默认可拖拽 Clip 控制时长
+
+SequentialPosition（依次换位，专用轨）
+  - 驱动 SequentialPositionAnim；路点列表、每个路点的停留秒数、控制对象都在组件上配置
+  - Clip 播放前和结束后控制对象隐藏；播放中显示，并依次瞬移到各路点
+
+SwingFlip（摇摆翻转，专用轨）
+  - 驱动 SwingFlipAnim，序列：启动延时 → 摇摆 → 翻转 → 再摇摆 → 翻回
+  - 摇摆轴 / 角度 / 时长、翻转轴 / 角度 / 时长在 Clip 上配置（新增 Clip 时取组件默认值）
+  - 编辑器按相位维护 SwingFlipPeakMarker，标出两次摇摆到位的时间点
+
+WorldRotationLock（世界旋转锁定，专用轨）
+  - 驱动 WorldRotationLockAnim，标出需要锁定世界旋转的时间段，可与移动轨重叠
+  - 开启且播放时间落在本 Clip 内时，把 Target 的世界旋转设为「锁定欧拉角」；关闭或不在区间内时不控制、也不还原
+  - 详见「已知限制与注意」第 7 条
+
+Comment（注释，两条轨都能放）
+  - 只在 Timeline 上显示说明文字，不驱动任何组件，不影响绑定对象位姿
 
 已知限制与注意
 --------------
@@ -217,7 +295,13 @@ PlayableDirector 为循环。进入播放后看画面左下角说明。
   - 六轴 / 五轴：专用轨上一条点位巡航 Clip，末端向下；五轴少一根轴
   - 缠膜：FilmWrapClip 把进度从 0 推到 1
   - 开箱：侧壁成型 → 合底 → 合顶
-  - 缠膜机：摆在场景里，不自动转、不进 Timeline
+  - 缠膜机：不进 Timeline。场景里的 WrapProgressController 开始时自动播放并循环，喷嘴沿路径绕货，膜带跟着铺
+  - 双拐点：PathMoveActor，一条 BezierDualCornerClip
+  - CTU：CtuAnim，取货和放货
+  - 穿梭车：ShuttleAnim，本示例只开右侧夹爪和夹紧
+  - 旋转锁定：小车沿路网开过直角弯，配合 WorldRotationLockClip
+  - 透明度 / 间隔显隐 / 对象切换：FadeClip、BlinkClip、ObjectSwitchClip
+  - 摇摆翻转 / 依次换位 / 姿态改变：SwingFlipClip、SequentialPositionClip、PoseChangeClip
 
 货物切换：Marker 落在停顿区间的中点（代表实际切换时刻）。要对齐 Activation，选中片段后用「将选中片段对齐到货物切换」；按旧规则（停顿起点）对好的 Activation 需重新对齐一次。堆垛机的停顿帧数在 StackerForkClip 上配置（新增 Clip 时取 StackerAnim 默认值）。
 
@@ -225,3 +309,79 @@ PlayableDirector 为循环。进入播放后看画面左下角说明。
 
 若物体不动：先查 Track 绑定类型、Exposed Reference 是否已解析、Console 是否有 [ScriptAnim]/[Forklift]/[LatentAgv]/[Stacker]/[RobotArm] Warning。
 中文铭牌需要工程里有可用中文字体。
+
+
+依赖、命名空间与程序集
+----------------------
+命名空间：NonsensicalKit.ScriptAnimation（Runtime）/ .Editor / .Demo
+程序集：NonsensicalKit.ScriptAnimation.Runtime / .Editor / .Demo（Demo 不 autoReferenced，不进入产品程序集）
+
+依赖
+必需：
+  - Unity Timeline（com.unity.timeline）
+  - NonsensicalKit.Core.Runtime（Int4 等）
+  - 货位解析：StackerAnim 通过 Core 的 ICellPositionProvider 取世界坐标，实现者可以是 warehouse 包的 WarehouseManager，也可以是本包的 CellPositionTable。本包不引用 warehouse 包
+
+镜头：
+  - CineShot（本包 `CineShot/`，依赖 Cinemachine、Mathematics；Unity Splines 可选，只影响编辑器里的样条手柄）
+
+本包 `package.json`：版本 1.0.0，`unity` 2021.3。依赖 core 1.0.0、Cinemachine 2.10.3、Mathematics 1.2.6、URP 12.1.15、Timeline 1.6.5。`com.unity.splines` 不在依赖里；CineShot 编辑器程序集在装有 `com.unity.splines` 2.0.0 及以上时启用官方样条手柄。
+
+包内路径
+模块：`ScriptAnimation/`、`CineShot/`（包 `com.nonsensicallab.nonsensicalkit.scriptanimation`）
+示例：`Samples~/ScriptAnimation/`、`Samples~/CineDemo/`（Package Manager → NonsensicalKit.ScriptAnimation）
+文档：`Documentation~/README.md`（脚本动画）、`CineShot/Docs/使用说明.md`（运镜）
+
+
+目录
+----
+ScriptAnimation/
+  Runtime/
+    Core/         ScriptAnimActor / ScriptMovementActor / ScriptDedicatedActor / PathMoveActor / ScriptAnimPoint / AxisMotionProfile / 时长协议
+    Path/         PathNetwork + PathNode + PathQuery
+    Actors/       ForkliftAnim / LatentAgvAnim / CtuAnim / ShuttleAnim / ScissorLiftSync（剪叉）
+                  FadeAnim / BlinkAnim / PoseChangeAnim / PoseChangeAnimMax / SequentialPositionAnim / SwingFlipAnim / WorldRotationLockAnim
+    Stacker/      StackerAnim / CellPositionTable（ICellPositionProvider 实现）
+    RobotArm/     RobotArmAnim / RobotArmIk（六轴）
+    RobotArm5/    RobotArm5Anim / RobotArm5Ik（五轴）
+    OpenBox/      OpenBoxAnim / FoldableCarton / CartonRigConfig（生成折痕节点树）
+    FilmWrap/     FilmWrapAnim + FilmWrap.shader；缠膜机路径/喷嘴/膜带（WrapPath 等）
+    ObjectSwitch/ ObjectSwitchAnim / ObjectSwitchClip
+    Timeline/     每种 Clip 一个子目录：
+      ScriptAnim/         ScriptAnimTrackBase + ScriptMovementTrack / ScriptDedicatedTrack
+      PathMove/           PathMoveClip
+      DirectMove/         DirectMoveClip
+      Teleport/           TeleportClip
+      Rotate/             RotateClip
+      ThreePointTurn/     ThreePointTurnClip
+      BezierCorner/       BezierCornerClip
+      BezierDualCorner/   BezierDualCornerClip
+      ReverseUTurn/       ReverseUTurnClip
+      Maneuver/           拐弯、掉头机动共用的工具
+      Forklift/           ForkliftClip
+      LatentAgv/          LatentAgvClip
+      Ctu/                CtuClip
+      Shuttle/            ShuttleClip
+      Stacker/            StackerClip / StackerForkClip
+      RobotArm/           RobotArmClip
+      RobotArm5/          RobotArm5Clip
+      OpenBox/            OpenBoxClip
+      FilmWrap/           FilmWrapClip
+      Fade/               FadeClip
+      Blink/              BlinkClip
+      PoseChange/         PoseChangeClip
+      SequentialPosition/ SequentialPositionClip
+      SwingFlip/          SwingFlipClip
+      WorldRotationLock/  WorldRotationLockClip
+      Comment/            CommentClip
+      CargoSwapMarker / SwingFlipPeakMarker
+  Editor/         路网按钮与路网图窗口、Clip 时长同步、Clip/Track 自定义 Inspector、CartonRigConfig 与剪叉手柄
+  Tests/EditMode/ 编辑模式测试
+CineShot/         电影运镜模块，见 CineShot/Docs/
+Samples~/
+  ScriptAnimation/  独立程序集 NonsensicalKit.ScriptAnimation.Demo（autoReferenced 为 false）
+    Materials/  统一 Demo 场景的材质与网格
+    Scripts/    ScriptAnimationDemoGuide（1–9 与 F1–F10 看单个展区，0 回总览）
+    Shaders/    示例铭牌用的 URP 文字 Shader
+    场景只有 ScriptAnimationDemo.unity 与 PathSlopeFollowDemo.unity，没有独立的 OpenBox / FilmWrapping 目录
+  CineDemo/         CineShot 示例，场景只有 Scenes/Demo_RigGallery.unity

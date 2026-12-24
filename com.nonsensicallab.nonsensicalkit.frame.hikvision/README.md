@@ -1,6 +1,6 @@
 # NonsensicalKit.Frame.Hikvision
 
-`com.nonsensicallab.nonsensicalkit.frame.hikvision`（显示名 NonsensicalKit.Frame.Hikvision）是可选的海康 RCS-Lite AGV 适配器。`frame` 与 `frame.wms` **不**依赖本包；宿主在 `Packages/manifest.json` 按需加入后才有海康菜单、请求与孪生组件。当前版本 **1.0.0**，`unity` 为 **2021.3**。
+`com.nonsensicallab.nonsensicalkit.frame.hikvision`（显示名 NonsensicalKit.Frame.Hikvision）是可选的海康 RCS-Lite AGV 适配器。`frame` 与 `frame.wms` **不**依赖本包；宿主在 `Packages/manifest.json` 按需加入后才有海康菜单、请求与孪生组件。当前版本 **1.0.0**，`unity` 为 **2021.3**。本包要兼容 Unity 2021.3 到 6000。
 
 ## 依赖方向
 

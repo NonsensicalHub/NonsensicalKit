@@ -15,7 +15,7 @@ namespace Frame.BizKit.WMS
 {
 public class EquipmentSimulationDataGenerator : MockDataProviderBase
 {
-    private bool _mockActive;
+    private bool _equipmentMockActive;
     private bool _handlerRegistered;
     private bool _equipmentInfoSuspended;
 
@@ -35,20 +35,20 @@ public class EquipmentSimulationDataGenerator : MockDataProviderBase
 
     protected override void OnMockEnabled()
     {
-        _mockActive = true;
+        _equipmentMockActive = true;
         SyncHandlerRegistration();
     }
 
     protected override void OnMockDisabled()
     {
-        _mockActive = false;
+        _equipmentMockActive = false;
         UnregisterHandler();
         base.OnMockDisabled();
     }
 
     private void SyncHandlerRegistration()
     {
-        if (_mockActive && !_equipmentInfoSuspended)
+        if (_equipmentMockActive && !_equipmentInfoSuspended)
             RegisterHandler();
         else
             UnregisterHandler();

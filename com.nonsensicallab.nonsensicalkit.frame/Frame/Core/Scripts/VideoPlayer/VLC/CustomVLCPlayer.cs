@@ -19,6 +19,7 @@ namespace Frame.Core.VLC
     {
         public static LibVLC libVLC; //The LibVLC class is mainly used for making MediaPlayer and Media objects. You should only have one LibVLC instance.
         private static int s_libVlcRefCount;
+        private bool m_holdsLibVlcRef;
         public MediaPlayer mediaPlayer; //MediaPlayer is the main class we use to interact with VLC
 
         //Screens
@@ -46,8 +47,7 @@ namespace Frame.Core.VLC
         void Awake()
         {
             //Setup LibVLC
-            if (libVLC == null)
-                CreateLibVLC();
+            CreateLibVLC();
 
             //Setup Screen
             if (screen == null)
@@ -67,6 +67,7 @@ namespace Frame.Core.VLC
         {
             //Dispose of mediaPlayer, or it will stay in nemory and keep playing audio
             DestroyMediaPlayer();
+            ReleaseLibVLC();
             ReleaseOutputTextures();
         }
 
@@ -269,15 +270,20 @@ namespace Frame.Core.VLC
         {
             Log("VLCPlayerExample CreateLibVLC");
             // 共享静态 LibVLC：仅首次创建，避免多实例互相 Dispose
+            if (m_holdsLibVlcRef)
+                return;
+
             if (libVLC != null)
             {
                 s_libVlcRefCount++;
+                m_holdsLibVlcRef = true;
                 return;
             }
 
             global::LibVLCSharp.Core.Initialize(Application.dataPath); //Load VLC dlls
             libVLC = new LibVLC(enableDebugLogs: true); //You can customize LibVLC with advanced CLI options here https://wiki.videolan.org/VLC_command-line_help/
             s_libVlcRefCount = 1;
+            m_holdsLibVlcRef = true;
 
             //Setup Error Logging
             //Application.SetStackTraceLogType(LogType.Log, StackTraceLogType.None);
@@ -318,6 +324,14 @@ namespace Frame.Core.VLC
             mediaPlayer?.Stop();
             mediaPlayer?.Dispose();
             mediaPlayer = null;
+        }
+
+        void ReleaseLibVLC()
+        {
+            if (!m_holdsLibVlcRef)
+                return;
+
+            m_holdsLibVlcRef = false;
 
             if (s_libVlcRefCount > 0)
             {

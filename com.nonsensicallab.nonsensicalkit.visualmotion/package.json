@@ -1,0 +1,80 @@
+{
+  "name": "com.nonsensicallab.nonsensicalkit.visualmotion",
+  "displayName": "NonsensicalKit.VisualMotion",
+  "author": {
+    "name": "NonsensicalLab"
+  },
+  "version": "1.0.0",
+  "unity": "2021.3",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NonsensicalHub/NonsensicalKit.git",
+    "directory": "com.nonsensicallab.nonsensicalkit.visualmotion",
+    "gitcode": "https://gitcode.com/NonsensicalLab/NonsensicalKit.git"
+  },
+  "description": "工业孪生交互表现层：镜头与场景动效、界面动效与主题。不包含光照、后期与材质预设（由建模负责）。",
+  "dependencies": {
+    "com.nonsensicallab.nonsensicalkit.core": "1.0.0",
+    "com.nonsensicallab.nonsensicalkit.ugui": "1.0.0",
+    "com.unity.cinemachine": "2.10.3",
+    "com.unity.textmeshpro": "3.0.9"
+  },
+  "samples": [
+    {
+      "displayName": "PresentationDemo",
+      "description": "镜头过渡、聚焦引导、待机环绕、状态提示的可视化示例。",
+      "path": "Samples~/PresentationDemo"
+    },
+    {
+      "displayName": "UiMotionDemo",
+      "description": "界面动效与主题：面板出入场、列表错开出现、弹窗缩放、数字滚动、进度填充、状态色过渡、主题切换、按钮悬停反馈。",
+      "path": "Samples~/UiMotionDemo"
+    },
+    {
+      "displayName": "WallSeeThroughDemo",
+      "description": "墙面透视：镜头靠近墙体时墙面变透明，可开关透视对比。",
+      "path": "Samples~/WallSeeThroughDemo"
+    },
+    {
+      "displayName": "LabelsDemo",
+      "description": "设备标注引线与标签避让（重叠推开、遮挡/距离淡出）。",
+      "path": "Samples~/LabelsDemo"
+    },
+    {
+      "displayName": "SelectAlertDemo",
+      "description": "悬停预选、选中落点环、告警定位（提示圈 + 镜头轻带）。",
+      "path": "Samples~/SelectAlertDemo"
+    },
+    {
+      "displayName": "CutAvoidDemo",
+      "description": "剖切查看与镜头避障。",
+      "path": "Samples~/CutAvoidDemo"
+    },
+    {
+      "displayName": "PathFlowDemo",
+      "description": "物流路径流向高亮。",
+      "path": "Samples~/PathFlowDemo"
+    },
+    {
+      "displayName": "OffscreenIndicatorDemo",
+      "description": "画外指示：告警或选中的设备在画面外时，屏幕边缘内侧出现指向它的箭头，点箭头镜头转向该设备。",
+      "path": "Samples~/OffscreenIndicatorDemo"
+    },
+    {
+      "displayName": "IntroRevealDemo",
+      "description": "开场依次出现：地面、厂房、设备按顺序淡入并轻微升起落稳，可重新播放。",
+      "path": "Samples~/IntroRevealDemo"
+    },
+    {
+      "displayName": "CameraTourDemo",
+      "description": "自动巡航：镜头按预设视角依次平滑过渡并停留，用户操作镜头即停止。",
+      "path": "Samples~/CameraTourDemo"
+    },
+    {
+      "displayName": "FloorExplodeDemo",
+      "description": "楼层分离：多层厂房抬起或移开上层，露出下面一层，可再合拢。",
+      "path": "Samples~/FloorExplodeDemo"
+    }
+  ]
+}

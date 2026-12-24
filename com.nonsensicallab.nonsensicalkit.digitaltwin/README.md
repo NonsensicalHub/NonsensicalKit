@@ -1,6 +1,6 @@
 # NonsensicalKit.DigitalTwin
 
-`com.nonsensicallab.nonsensicalkit.digitaltwin`（显示名 NonsensicalKit.DigitalTwin）提供数字孪生运行时：运动、机械传动、货物渲染与远程输入。仓库货位在 `warehouse` 包。当前版本 **1.0.0**，`unity` 为 **2021.3**。
+`com.nonsensicallab.nonsensicalkit.digitaltwin`（显示名 NonsensicalKit.DigitalTwin）提供数字孪生运行时：运动、机械传动、货物渲染与远程输入。仓库货位在 `warehouse` 包。当前版本 **1.0.0**，`unity` 为 **2021.3**。本包要兼容 Unity 2021.3 到 6000。
 
 宿主 `Packages/manifest.json` 用 `file:../Kits/com.nonsensicallab.nonsensicalkit.digitaltwin` 引用。
 

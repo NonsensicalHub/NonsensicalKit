@@ -1,6 +1,6 @@
 # NonsensicalKit.Core
 
-`com.nonsensicallab.nonsensicalkit.core`（显示名 NonsensicalKit.Core）是其余 NonsensicalKit 包的基础包。当前版本 **1.0.0**，`unity` 为 **2021.3**。
+`com.nonsensicallab.nonsensicalkit.core`（显示名 NonsensicalKit.Core）是其余 NonsensicalKit 包的基础包。当前版本 **1.0.0**，`unity` 为 **2021.3**。本包要兼容 Unity 2021.3 到 6000。
 
 包内是项目框架和工具类。摄像机与角色控制器在 `com.nonsensicallab.nonsensicalkit.gameplay`，不在本包。本包没有 CommonAssets 示例。
 

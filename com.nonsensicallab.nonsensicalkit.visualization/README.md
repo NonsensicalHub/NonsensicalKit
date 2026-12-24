@@ -1,6 +1,6 @@
 # NonsensicalKit.Visualization
 
-`com.nonsensicallab.nonsensicalkit.visualization`（显示名 NonsensicalKit.Visualization）放温度场可视化（含 Shader 与编辑器）和 Scene View 向量可视化示例。当前版本 **1.0.0**，`unity` 为 **2021.3**。
+`com.nonsensicallab.nonsensicalkit.visualization`（显示名 NonsensicalKit.Visualization）放温度场可视化（含 Shader 与编辑器）和 Scene View 向量可视化示例。当前版本 **1.0.0**，`unity` 为 **2021.3**。本包要兼容 Unity 2021.3 到 6000。
 
 此前在 Simulation 包里。只依赖 Core。
 

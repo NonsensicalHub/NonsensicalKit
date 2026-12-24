@@ -1,6 +1,6 @@
 # NonsensicalKit.UGUI
 
-`com.nonsensicallab.nonsensicalkit.ugui`（显示名 NonsensicalKit.UGUI）是 UGUI 组件集。当前版本 **1.0.0**，`unity` 为 **2021.3**。`package.json` 的说明：包含常用 UI 组件，依赖 Core。
+`com.nonsensicallab.nonsensicalkit.ugui`（显示名 NonsensicalKit.UGUI）是 UGUI 组件集。当前版本 **1.0.0**，`unity` 为 **2021.3**。本包要兼容 Unity 2021.3 到 6000。`package.json` 的说明：包含常用 UI 组件，依赖 Core。
 
 宿主 `Packages/manifest.json` 用 `file:../Kits/com.nonsensicallab.nonsensicalkit.ugui` 引用。
 

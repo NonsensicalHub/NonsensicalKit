@@ -1,6 +1,6 @@
 # NonsensicalKit.WarehouseSimulation
 
-`com.nonsensicallab.nonsensicalkit.warehousesimulation`（显示名 NonsensicalKit.WarehouseSimulation）是出入库仓储仿真的内核和 UI 运行时。当前版本 **1.0.0**，`unity` 为 **2021.3**。
+`com.nonsensicallab.nonsensicalkit.warehousesimulation`（显示名 NonsensicalKit.WarehouseSimulation）是出入库仓储仿真的内核和 UI 运行时。当前版本 **1.0.0**，`unity` 为 **2021.3**。本包要兼容 Unity 2021.3 到 6000。
 
 宿主 `Packages/manifest.json` 用 `file:../Kits/com.nonsensicallab.nonsensicalkit.warehousesimulation` 引用。
 

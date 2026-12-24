@@ -1,6 +1,6 @@
 # NonsensicalKit.Setting
 
-`com.nonsensicallab.nonsensicalkit.setting`（显示名 NonsensicalKit.Setting）是运行时设置面板：用 UI Toolkit 渲染，分组与条目由 schema 定义，支持持久化、风险分级和应用模式。当前版本 **1.0.0**，`unity` 为 **2021.3**。
+`com.nonsensicallab.nonsensicalkit.setting`（显示名 NonsensicalKit.Setting）是运行时设置面板：用 UI Toolkit 渲染，分组与条目由 schema 定义，支持持久化、风险分级和应用模式。当前版本 **1.0.0**，`unity` 为 **2021.3**。本包要兼容 Unity 2021.3 到 6000。
 
 此前在 Core 的 `Runtime/Service/SettingService`，现已独立成包。UGUI 的 `Items` 程序集依赖本包。
 

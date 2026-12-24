@@ -1,6 +1,6 @@
 # NonsensicalKit.Gameplay
 
-`com.nonsensicallab.nonsensicalkit.gameplay`（显示名 NonsensicalKit.Gameplay）放从 Core 拆出的摄像机、角色控制器、Cinemachine 辅助，以及路网导航（`NetNavigation`，原 Simulation 包）。命名空间未改。Core 因此不再编译 URP、Cinemachine、Timeline。当前版本 **1.0.0**，`unity` 为 **2021.3**。
+`com.nonsensicallab.nonsensicalkit.gameplay`（显示名 NonsensicalKit.Gameplay）放从 Core 拆出的摄像机、角色控制器、Cinemachine 辅助，以及路网导航（`NetNavigation`，原 Simulation 包）。命名空间未改。Core 因此不再编译 URP、Cinemachine、Timeline。当前版本 **1.0.0**，`unity` 为 **2021.3**。本包要兼容 Unity 2021.3 到 6000。
 
 宿主 `Packages/manifest.json` 用 `file:../Kits/com.nonsensicallab.nonsensicalkit.gameplay` 引用。
 

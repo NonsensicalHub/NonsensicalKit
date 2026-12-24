@@ -1,6 +1,6 @@
 # NonsensicalKit.WebGL
 
-`com.nonsensicallab.nonsensicalkit.webgl`（显示名 NonsensicalKit.WebGL）提供 WebGL 模板、Unity 与 JavaScript 桥接，以及 WebGL 输入兼容。当前版本 **1.0.0**，`unity` 为 **2021.3**。依赖 Core。
+`com.nonsensicallab.nonsensicalkit.webgl`（显示名 NonsensicalKit.WebGL）提供 WebGL 模板、Unity 与 JavaScript 桥接，以及 WebGL 输入兼容。当前版本 **1.0.0**，`unity` 为 **2021.3**。本包要兼容 Unity 2021.3 到 6000。依赖 Core。
 
 宿主 `Packages/manifest.json` 用 `file:../Kits/com.nonsensicallab.nonsensicalkit.webgl` 引用。
 

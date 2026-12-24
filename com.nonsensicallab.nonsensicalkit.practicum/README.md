@@ -1,6 +1,6 @@
 # NonsensicalKit.Practicum
 
-`com.nonsensicallab.nonsensicalkit.practicum`（显示名 NonsensicalKit.Practicum）放实训框架：拖拽、交互队列、任务系统、物品与库存。当前版本 **1.0.0**，`unity` 为 **2021.3**。
+`com.nonsensicallab.nonsensicalkit.practicum`（显示名 NonsensicalKit.Practicum）放实训框架：拖拽、交互队列、任务系统、物品与库存。当前版本 **1.0.0**，`unity` 为 **2021.3**。本包要兼容 Unity 2021.3 到 6000。
 
 此前在 Simulation 包的 `SimulationPracticum/`。UI 部分基于 UGUI 包。
 

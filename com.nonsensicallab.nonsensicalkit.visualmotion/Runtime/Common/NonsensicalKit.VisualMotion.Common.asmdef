@@ -1,0 +1,16 @@
+{
+    "name": "NonsensicalKit.VisualMotion.Common",
+    "rootNamespace": "NonsensicalKit.VisualMotion",
+    "references": [
+        "NonsensicalKit.Core.Runtime"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

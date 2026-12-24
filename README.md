@@ -1,6 +1,6 @@
 # NonsensicalKit
 
-Unity **2021.3** 的 UPM 包集合。各包版本 **1.0.0**。包之间互相依赖时，版本写 `1.0.0`。
+Unity UPM 包集合。所有包都要兼容 Unity **2021.3** 到 **6000**。各包版本 **1.0.0**。包之间互相依赖时，版本写 `1.0.0`。
 
 每个包是仓库根目录下的一个文件夹，文件夹名就是包名。用法、依赖和示例见该目录的 `README.md`。
 
@@ -19,6 +19,7 @@ Unity **2021.3** 的 UPM 包集合。各包版本 **1.0.0**。包之间互相依
 | `com.nonsensicallab.nonsensicalkit.scriptanimation` | NonsensicalKit.ScriptAnimation | Timeline 仓储脚本动画与电影运镜（CineShot） |
 | `com.nonsensicallab.nonsensicalkit.warehousesimulation` | NonsensicalKit.WarehouseSimulation | 出入库仿真 |
 | `com.nonsensicallab.nonsensicalkit.practicum` | NonsensicalKit.Practicum | 实训：拖拽、交互、任务、库存 |
+| `com.nonsensicallab.nonsensicalkit.visualmotion` | NonsensicalKit.VisualMotion | 镜头/场景动效、界面动效与主题 |
 | `com.nonsensicallab.nonsensicalkit.visualization` | NonsensicalKit.Visualization | 温度场与向量可视化 |
 | `com.nonsensicallab.nonsensicalkit.frame` | NonsensicalKit.Frame | 窗口、UI、MQTT、视频 |
 | `com.nonsensicallab.nonsensicalkit.frame.wms` | NonsensicalKit.Frame.WMS | 基于 Frame 的仓储/冷链业务件 |
