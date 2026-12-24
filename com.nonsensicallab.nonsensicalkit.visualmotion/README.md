@@ -67,17 +67,19 @@
 
 | 示例 | 路径 | 演示内容 |
 | --- | --- | --- |
-| PresentationDemo | `Samples~/PresentationDemo` | 镜头过渡、聚焦、待机环绕、状态提示 |
-| UiMotionDemo | `Samples~/UiMotionDemo` | 界面动效与主题：面板出入场、列表错开出现、弹窗缩放、数字滚动、进度填充、状态色过渡、主题切换、按钮悬停反馈 |
-| WallSeeThroughDemo | `Samples~/WallSeeThroughDemo` | 墙面透视：靠近墙体时墙面变透明，可开关透视对比 |
-| LabelsDemo | `Samples~/LabelsDemo` | 标注引线、标签避让与遮挡/距离淡出 |
-| SelectAlertDemo | `Samples~/SelectAlertDemo` | 悬停预选、选中落点环、告警定位 |
-| CutAvoidDemo | `Samples~/CutAvoidDemo` | 剖切查看、镜头避障 |
-| PathFlowDemo | `Samples~/PathFlowDemo` | 路径流向 |
-| OffscreenIndicatorDemo | `Samples~/OffscreenIndicatorDemo` | 画外指示：画面外的告警/选中设备在屏幕边缘显示箭头，点箭头转向 |
-| IntroRevealDemo | `Samples~/IntroRevealDemo` | 开场依次出现：地面、厂房、设备按顺序淡入升起，可重新播放 |
-| CameraTourDemo | `Samples~/CameraTourDemo` | 自动巡航：预设视角依次过渡并停留，操作镜头即停 |
-| FloorExplodeDemo | `Samples~/FloorExplodeDemo` | 楼层分离：抬起或移开上层露出下面一层，可合拢 |
+| PresentationDemo | `Samples~/PresentationDemo.unity` | 镜头过渡、聚焦、待机环绕、状态提示 |
+| UiMotionDemo | `Samples~/UiMotionDemo.unity` | 界面动效与主题：面板出入场、列表错开出现、弹窗缩放、数字滚动、进度填充、状态色过渡、主题切换、按钮悬停反馈 |
+| WallSeeThroughDemo | `Samples~/WallSeeThroughDemo.unity` | 墙面透视：靠近墙体时墙面变透明，可开关透视对比 |
+| LabelsDemo | `Samples~/LabelsDemo.unity` | 标注引线、标签避让与遮挡/距离淡出 |
+| SelectAlertDemo | `Samples~/SelectAlertDemo.unity` | 悬停预选、选中落点环、告警定位 |
+| CutAvoidDemo | `Samples~/CutAvoidDemo.unity` | 剖切查看、镜头避障 |
+| PathFlowDemo | `Samples~/PathFlowDemo.unity` | 路径流向 |
+| OffscreenIndicatorDemo | `Samples~/OffscreenIndicatorDemo.unity` | 画外指示：画面外的告警/选中设备在屏幕边缘显示箭头，点箭头转向 |
+| IntroRevealDemo | `Samples~/IntroRevealDemo.unity` | 开场依次出现：地面、厂房、设备按顺序淡入升起，可重新播放 |
+| CameraTourDemo | `Samples~/CameraTourDemo.unity` | 自动巡航：预设视角依次过渡并停留，操作镜头即停 |
+| FloorExplodeDemo | `Samples~/FloorExplodeDemo.unity` | 楼层分离：抬起或移开上层露出下面一层，可合拢 |
+
+这些场景都在 `Samples~` 根目录，脚本在 `Samples~/Scripts`。Package Manager 里只有一个示例条目，路径是 `Samples~`，导入后会带上全部场景和共用脚本。
 
 开发工程里对应 `Assets/NonsensicalSamples/NonsensicalKit.VisualMotion`。打开对应 `.unity` 后进入 Play；场景内容由各 `*Bootstrap` 在运行时搭建。
 
